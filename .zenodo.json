@@ -1,0 +1,28 @@
+{
+  "title": "Unitary group integrals via Gaussian conditioning",
+  "description": "<p>We show that the polynomial integrals over the first p rows of the unitary group U<sub>N</sub> can be written as integrals over the Lagrange multipliers of the orthogonality conditions, the columns contributing independently, via Wick moments, for a covariance which is not Hermitian in general. In the two-row case this gives a one-variable formula, and the 2 &times; 2 integrals as balanced hypergeometric series. We then study the integrals of the product of all |u<sub>ij</sub>|<sup>2k</sup> with k &rarr; &infin;, whose maximum points are the partial complex Hadamard matrices. For p rows, with N big, the asymptotics are governed by the random walk of the phases, the constant being an explicit multiple of the density at 0 of this walk. In the square case the power of k defines an analytic dimension of the complex Hadamard manifold, lying between its dimension and its defect, which depends on the arithmetic of N, and which detects the real Hadamard matrices, and the conference matrices. We compare it with an algebraic counterpart, coming from the deformation theory of the complex Hadamard matrices, and with measurements obtained by Metropolis sampling.</p><p>The record contains the paper, with its TeX source, and the Python and C programs used for the computations in it.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Claude 5.2 Fable"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "unitary group",
+    "Haar measure",
+    "polynomial integral",
+    "Gaussian conditioning",
+    "hypergeometric series",
+    "random walk",
+    "Laplace method",
+    "complex Hadamard matrix",
+    "defect",
+    "conference matrix"
+  ]
+}
