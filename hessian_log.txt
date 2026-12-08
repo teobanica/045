@@ -1,0 +1,5 @@
+N=3: tangent dimension 8, kernel 4 (expected 4), max deviation from predicted eigenvalues 2.7e-07
+N=4: tangent dimension 12, kernel 6 (expected 6), max deviation from predicted eigenvalues 5.8e-07
+N=5: tangent dimension 16, kernel 8 (expected 8), max deviation from predicted eigenvalues 9.1e-07
+N=6: tangent dimension 20, kernel 10 (expected 10), max deviation from predicted eigenvalues 1.4e-06
+N=7: tangent dimension 24, kernel 12 (expected 12), max deviation from predicted eigenvalues 2.6e-06

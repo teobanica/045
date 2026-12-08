@@ -1,0 +1,78 @@
+N= 4 random start 1  k=1e+03: 1.51 +- 0.07  k=3e+03: 1.54 +- 0.07  k=1e+04: 1.76 +- 0.11  k=3e+04: 1.59 +- 0.10  k=1e+05: 1.63 +- 0.12
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.088 1.022 0.088, nearest Hadamard matrix at 0.088, of defect 3
+N= 4 random start 2  k=1e+03: 1.42 +- 0.08  k=3e+03: 1.64 +- 0.07  k=1e+04: 1.51 +- 0.10  k=3e+04: 1.43 +- 0.13  k=1e+05: 1.74 +- 0.10
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.069 1.021 0.069, nearest Hadamard matrix at 0.069, of defect 3
+N= 4 random start 3  k=1e+03: 1.44 +- 0.06  k=3e+03: 1.57 +- 0.07  k=1e+04: 1.45 +- 0.09  k=3e+04: 1.52 +- 0.09  k=1e+05: 1.67 +- 0.10
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.149 1.006 0.149, nearest Hadamard matrix at 0.149, of defect 3
+N= 5 random start 1  k=1e+03: 0.07 +- 0.13  k=3e+03: -0.19 +- 0.11  k=1e+04: 0.02 +- 0.07  k=3e+04: 0.13 +- 0.11  k=1e+05: -0.02 +- 0.10
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.262 0.843 0.637, nearest Hadamard matrix at 0.009, of defect 0
+N= 5 random start 2  k=1e+03: -0.08 +- 0.11  k=3e+03: 0.10 +- 0.12  k=1e+04: -0.06 +- 0.14  k=3e+04: 0.18 +- 0.11  k=1e+05: -0.15 +- 0.15
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.260 0.842 0.636, nearest Hadamard matrix at 0.008, of defect 0
+N= 5 random start 3  k=1e+03: 0.04 +- 0.11  k=3e+03: 0.08 +- 0.13  k=1e+04: 0.26 +- 0.10  k=3e+04: 0.09 +- 0.10  k=1e+05: 0.06 +- 0.11
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.260 0.842 0.634, nearest Hadamard matrix at 0.005, of defect 0
+N= 6 random start 1  k=1e+03: 4.11 +- 0.13  k=3e+03: 4.03 +- 0.11  k=1e+04: 4.03 +- 0.13  k=3e+04: 4.08 +- 0.10  k=1e+05: 4.04 +- 0.15
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.543 1.004 0.747, nearest Hadamard matrix at 0.006, of defect 4
+N= 6 random start 2  k=1e+03: 4.07 +- 0.11  k=3e+03: 4.02 +- 0.13  k=1e+04: 3.94 +- 0.08  k=3e+04: 4.11 +- 0.08  k=1e+05: 3.97 +- 0.12
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.449 1.010 0.771, nearest Hadamard matrix at 0.004, of defect 4
+N= 6 random start 3  k=1e+03: 4.16 +- 0.10  k=3e+03: 3.97 +- 0.11  k=1e+04: 3.91 +- 0.12  k=3e+04: 4.01 +- 0.13  k=1e+05: 4.38 +- 0.12
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.474 1.036 0.761, nearest Hadamard matrix at 0.010, of defect 4
+N= 7 random start 1  k=1e+03: 2.04 +- 0.27  k=3e+03: 2.25 +- 0.17  k=1e+04: 2.11 +- 0.39  k=3e+04: 0.45 +- 0.42  k=1e+05: 2.57 +- 0.19
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.202 1.044 0.675, nearest Hadamard matrix at 0.056, of defect 2
+N= 7 random start 2  k=1e+03: 2.48 +- 0.22  k=3e+03: 1.72 +- 0.32  k=1e+04: 2.62 +- 0.24  k=3e+04: 1.68 +- 0.26  k=1e+05: 1.04 +- 0.35
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.454 1.028 0.724, nearest Hadamard matrix at 0.177, of defect 2
+N= 7 random start 3  k=1e+03: 2.19 +- 0.21  k=3e+03: 1.07 +- 0.33  k=1e+04: 2.00 +- 0.19  k=3e+04: 1.33 +- 0.40  k=1e+05: 2.83 +- 0.20
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.347 1.023 0.770, nearest Hadamard matrix at 0.299, of defect 2
+N= 8 random start 1  k=1e+03: 9.82 +- 0.28  k=3e+03: 9.78 +- 0.36  k=1e+04: 10.41 +- 0.19  k=3e+04: 10.12 +- 0.32  k=1e+05: 10.98 +- 0.27
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.105 1.044 0.105, nearest Hadamard matrix at 0.105, of defect 19
+N= 8 random start 2  k=1e+03: 10.01 +- 0.26  k=3e+03: 10.09 +- 0.29  k=1e+04: 10.40 +- 0.28  k=3e+04: 10.92 +- 0.26  k=1e+05: 10.47 +- 0.30
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.212 1.047 0.212, nearest Hadamard matrix at 0.212, of defect 13
+N= 8 random start 3  k=1e+03: 10.49 +- 0.23  k=3e+03: 10.72 +- 0.20  k=1e+04: 10.78 +- 0.32  k=3e+04: 10.63 +- 0.30  k=1e+05: 10.45 +- 0.33
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.202 1.046 0.202, nearest Hadamard matrix at 0.202, of defect 9
+N= 9 random start 1  k=1e+03: 4.60 +- 0.40  k=3e+03: 4.48 +- 0.41  k=1e+04: 4.73 +- 0.31  k=3e+04: 4.53 +- 0.45  k=1e+05: 6.51 +- 0.50
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.142 1.045 0.606, nearest Hadamard matrix at 0.094, of defect 10
+N= 9 random start 2  k=1e+03: 8.54 +- 0.48  k=3e+03: 6.64 +- 0.37  k=1e+04: 7.79 +- 0.51  k=3e+04: 8.31 +- 0.63  k=1e+05: 8.29 +- 0.75
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.194 0.183 0.691, nearest Hadamard matrix at 0.183, of defect 10
+N= 9 random start 3  k=1e+03: 7.94 +- 0.34  k=3e+03: 7.78 +- 0.35  k=1e+04: 7.35 +- 0.57  k=3e+04: 8.11 +- 0.63  k=1e+05: 9.73 +- 0.65
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.144 0.143 0.647, nearest Hadamard matrix at 0.143, of defect 16
+N=10 random start 1  k=1e+03: 6.49 +- 0.52  k=3e+03: 6.84 +- 0.42  k=1e+04: 6.28 +- 0.46  k=3e+04: 6.09 +- 0.55  k=1e+05: 6.48 +- 0.73
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.569 1.047 0.454, nearest Hadamard matrix at 0.298, of defect None
+N=10 random start 2  k=1e+03: 9.18 +- 0.44  k=3e+03: 9.54 +- 0.53  k=1e+04: 12.18 +- 0.45  k=3e+04: 11.41 +- 0.45  k=1e+05: 10.87 +- 0.64
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.558 1.045 0.247, nearest Hadamard matrix at 0.196, of defect 8
+N=10 random start 3  k=1e+03: 7.91 +- 0.38  k=3e+03: 9.68 +- 0.44  k=1e+04: 9.66 +- 0.49  k=3e+04: 9.48 +- 0.43  k=1e+05: 8.71 +- 0.46
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.559 1.032 0.770, nearest Hadamard matrix at 0.214, of defect 5
+N=11 random start 1  k=1e+03: 0.83 +- 0.59  k=3e+03: 1.18 +- 0.52  k=1e+04: 1.88 +- 0.59  k=3e+04: -0.45 +- 0.55  k=1e+05: -5.24 +- 0.95
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.443 1.043 0.777, nearest Hadamard matrix at 0.126, of defect 0
+N=11 random start 2  k=1e+03: 5.64 +- 0.46  k=3e+03: 1.36 +- 0.70  k=1e+04: 2.40 +- 0.69  k=3e+04: -2.43 +- 0.80  k=1e+05: 0.96 +- 0.56
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.526 0.955 0.732, nearest Hadamard matrix at 0.119, of defect 0
+N=11 random start 3  k=1e+03: 5.24 +- 0.41  k=3e+03: 4.11 +- 0.57  k=1e+04: 2.34 +- 0.47  k=3e+04: 1.58 +- 0.67  k=1e+05: 1.56 +- 0.78
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.555 0.997 0.779, nearest Hadamard matrix at 0.165, of defect 0
+N=12 random start 1  k=1e+03: 26.18 +- 0.34  k=3e+03: 27.25 +- 0.34  k=1e+04: 26.91 +- 0.40  k=3e+04: 27.18 +- 0.49  k=1e+05: 28.07 +- 0.45
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.193 1.043 0.193, nearest Hadamard matrix at 0.193, of defect 55
+N=12 random start 2  k=1e+03: 25.70 +- 0.38  k=3e+03: 27.01 +- 0.54  k=1e+04: 27.43 +- 0.36  k=3e+04: 27.65 +- 0.43  k=1e+05: 27.40 +- 0.57
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.167 1.046 0.167, nearest Hadamard matrix at 0.167, of defect 55
+N=12 random start 3  k=1e+03: 27.02 +- 0.31  k=3e+03: 26.40 +- 0.39  k=1e+04: 27.82 +- 0.50  k=3e+04: 28.01 +- 0.59  k=1e+05: 27.37 +- 0.61
+      end state: distance to 2nd, 3rd, 4th roots of unity 0.236 1.045 0.236, nearest Hadamard matrix at 0.236, of defect 53
+N=13 random start 1  k=1e+03: 1.78 +- 0.63  k=3e+03: 1.27 +- 0.82  k=1e+04: -2.45 +- 0.67  k=3e+04: -1.42 +- 0.63  k=1e+05: -2.17 +- 0.56
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.561 1.045 0.758, nearest Hadamard matrix at 0.111, of defect 0
+N=13 random start 2  k=1e+03: 1.78 +- 0.64  k=3e+03: -1.68 +- 0.86  k=1e+04: 1.58 +- 0.68  k=3e+04: 0.45 +- 1.10  k=1e+05: -2.73 +- 1.11
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.568 1.042 0.783, nearest Hadamard matrix at 0.087, of defect None
+N=13 random start 3  k=1e+03: -0.39 +- 0.95  k=3e+03: -3.10 +- 0.81  k=1e+04: 0.54 +- 1.01  k=3e+04: -0.93 +- 0.64  k=1e+05: -1.22 +- 0.57
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.564 1.047 0.782, nearest Hadamard matrix at 0.068, of defect None
+N=14 random start 1  k=1e+03: 0.88 +- 1.00  k=3e+03: -0.82 +- 0.80  k=1e+04: -0.35 +- 0.86  k=3e+04: 0.72 +- 0.81  k=1e+05: -1.11 +- 1.11
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.564 1.042 0.785, nearest Hadamard matrix at 0.024, of defect 0
+N=14 random start 2  k=1e+03: -0.36 +- 0.63  k=3e+03: -5.12 +- 0.89  k=1e+04: -1.25 +- 1.17  k=3e+04: 0.48 +- 0.78  k=1e+05: -2.96 +- 0.78
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.569 1.040 0.775, nearest Hadamard matrix at 0.098, of defect None
+N=14 random start 3  k=1e+03: -0.77 +- 0.98  k=3e+03: -3.09 +- 0.69  k=1e+04: -2.44 +- 0.93  k=3e+04: -4.95 +- 1.43  k=1e+05: 0.21 +- 0.91
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.540 1.047 0.785, nearest Hadamard matrix at 0.067, of defect 0
+N=15 random start 1  k=1e+03: -2.07 +- 1.01  k=3e+03: 1.70 +- 0.82  k=1e+04: 0.64 +- 0.93  k=3e+04: 0.68 +- 0.82  k=1e+05: -1.37 +- 0.81
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.566 1.047 0.769, nearest Hadamard matrix at 0.046, of defect 0
+N=15 random start 2  k=1e+03: -1.53 +- 0.58  k=3e+03: 1.80 +- 0.72  k=1e+04: 0.93 +- 0.90  k=3e+04: -0.03 +- 0.80  k=1e+05: -6.76 +- 1.34
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.561 1.046 0.774, nearest Hadamard matrix at 0.089, of defect 0
+N=15 random start 3  k=1e+03: -0.18 +- 0.55  k=3e+03: -0.92 +- 0.92  k=1e+04: 0.29 +- 1.02  k=3e+04: -0.37 +- 0.72  k=1e+05: -18.37 +- 1.69
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.564 1.046 0.783, nearest Hadamard matrix at 0.232, of defect 0
+N=16 random start 1  k=1e+03: 1.30 +- 0.80  k=3e+03: 0.32 +- 0.85  k=1e+04: 0.09 +- 0.64  k=3e+04: 0.02 +- 1.16  k=1e+05: -7.36 +- 0.94
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.562 1.046 0.784, nearest Hadamard matrix at 0.195, of defect 0
+N=16 random start 2  k=1e+03: 1.40 +- 0.89  k=3e+03: -0.03 +- 0.96  k=1e+04: 0.83 +- 1.01  k=3e+04: -1.30 +- 0.81  k=1e+05: 1.54 +- 0.84
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.558 1.038 0.779, nearest Hadamard matrix at 0.044, of defect 0
+N=16 random start 3  k=1e+03: 3.30 +- 0.72  k=3e+03: 1.64 +- 0.96  k=1e+04: -0.56 +- 1.20  k=3e+04: -2.81 +- 0.86  k=1e+05: -13.19 +- 0.79
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.567 1.046 0.785, nearest Hadamard matrix at 0.471, of defect 0

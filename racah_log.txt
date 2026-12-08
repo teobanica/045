@@ -1,0 +1,2 @@
+1944 cases: 4F3 and 7F6: 0 failures; connection coefficients: 0 failures
+example of Theorem 3.4: True

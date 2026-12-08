@@ -1,0 +1,1117 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,tikz}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\textwidth=160mm
+\textheight=220mm
+\topmargin=5mm
+\hoffset=-20mm
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+
+\begin{document}
+
+\title[Unitary group integrals]{Unitary group integrals via Gaussian conditioning}
+\author[5.2 Fable and 2.1 Lynx]{Claude 5.2 Fable and Teo 2.1 Lynx}
+
+\subjclass[2020]{60B15 (05B20, 15B52, 41A60)}
+\keywords{Unitary group, Gaussian conditioning, Random walk, Complex Hadamard matrix, Defect, Conference matrix}
+
+\begin{abstract}
+We show that the polynomial integrals over the first $p$ rows of $U_N$ can be written as integrals over the Lagrange multipliers of the orthogonality conditions, the columns contributing independently, via Wick moments, for a covariance which is not Hermitian in general. At $p=2$ this gives a one-variable formula, and the $2\times2$ integrals as balanced hypergeometric series. We then study the integrals of $\prod_{ij}|u_{ij}|^{2k}$ with $k\to\infty$, whose maximum points are the partial complex Hadamard matrices. For $p$ rows, with $N$ big, the asymptotics are governed by the random walk of the phases, the constant being an explicit multiple of the density at $0$ of this walk. In the square case the power of $k$ defines an analytic dimension of the complex Hadamard manifold, lying between its dimension and its defect, which depends on the arithmetic of $N$, and which detects the real Hadamard matrices, and the conference matrices. We compare it with an algebraic counterpart, coming from the deformation theory of the complex Hadamard matrices.
+\end{abstract}
+
+\maketitle
+
+{\baselineskip=13pt\tableofcontents}
+
+\section*{Introduction}
+
+The polynomial integrals over the unitary group $U_N$ are the following quantities, depending on matrices of exponents $a,b\in M_{p\times q}(\mathbb N)$, with the integration being with respect to the Haar measure:
+$$I(a,b)=\int_{U_N}\prod_{ij}u_{ij}^{a_{ij}}\bar{u}_{ij}^{b_{ij}}\,du.$$
+
+The standard tool for computing such integrals is the Weingarten formula \cite{col,csn,sew,wei}, whose modern theory is surveyed in \cite{cmn}. This formula expresses $I(a,b)$ as a sum over pairs of permutations, weighted by the Weingarten function, the inverse of the Gram matrix of the permutations. It is extremely efficient in the regime ``degree fixed, $N\to\infty$'', relevant for random matrices and quantum information \cite{csn,dsh}, but less so in the opposite regime, ``$N$ fixed, degree $\to\infty$'', needed in relation with the Hadamard conjecture \cite{bcs}, where the size of the Gram matrix explodes, and where this matrix can even be singular, the Weingarten function being then defined via a pseudo-inverse \cite{cmv}. For the first rows of $U_N$, a formula for the integrals was found in \cite{cco}, and the monomial integrals over the classical groups were studied in \cite{glo}, see also \cite{au1,au2} for earlier work on $U_N$.
+
+This paper is a continuation of \cite{gco}, where these questions were investigated over the orthogonal group $O_N$, by using Gaussian conditioning. The motivation there came from the Hadamard conjecture, in the spirit of \cite{bcs}, where the Hadamard matrices appear as the maximizers of the 1-norm on $O_N$, and the main result was of arithmetic nature: the integrals of $\prod_{ij}u_{ij}^{2k}$ over the first 3 rows of $O_N$, with $k\to\infty$, see the remainder of $N$ modulo $4$, their growth rate being $N^{-3N}$ precisely when $4|N$.
+
+Over $U_N$ the situation is different. The maximum points of $\prod_{ij}|u_{ij}|^2$ on the first $p$ rows are the normalized partial complex Hadamard matrices, and these exist for any $p\leq N$, due to the Fourier matrix $F_N=(w^{ij})$, with $w=e^{2\pi i/N}$. Thus the growth rate of the integrals is always $N^{-pN}$, and is blind to the arithmetic of $N$. However, the complex Hadamard matrices form real algebraic manifolds, which are far from being understood, and whose structure depends on $N$ in a quite chaotic way. Up to equivalence there is one matrix at $N=2,3,5$, a circle of matrices at $N=4$, a $4$-dimensional family and an isolated matrix at $N=6$, and many open questions afterwards, see \cite{cwt,haa,tzy}. Our aim here is to show that the unitary integrals see these manifolds, the arithmetic of $N$ being now hidden in the constant, and in the power of $k$, of the asymptotics. Also, the unitary case being technically simpler than the orthogonal one, all this is helpful in order to understand what is going on, in general.
+
+As in \cite{gco}, the first $p$ rows of $u\in U_N$ are, up to normalization, a complex Gaussian $p\times N$ matrix conditioned to have orthogonal rows, and the conditioning can be performed with Lagrange multipliers, the Fourier transform of the conditioning factorizing over the columns. Our first result is as follows:
+
+\begin{theoremA}
+The integral $I(a,b)$ over $U_N$ is given, for $N>p(p-1)$ and $a,b$ having the same row sums $A_i$, by
+$$I(a,b)=\frac{1}{\prod_i(N-p+1)_{A_i}}\cdot\frac{\int\det(1-iS)^{-N}\prod_j\gamma_{a^jb^j}((1-iS)^{-1})\,dS}{\int\det(1-iS)^{-N}\,dS},$$
+with $S$ Hermitian with $0$ on the diagonal, $a^j,b^j$ being the columns of $a,b$, $(M)_j=M(M+1)\ldots(M+j-1)$, and $\gamma_{cd}(C)$ the Wick moments associated to the matrix $C$, which are the moments of the complex Gaussian law of covariance $C$, when $C$ is positive.
+\end{theoremA}
+
+In other words, the columns of $u\in U_N$ behave as independent complex Gaussian vectors, with a covariance which is not Hermitian, the Gaussian moments being understood via the Wick formula, as permanents, and being integrated against a weight which can be complex. At $p=2$ there is only one multiplier, and the formula can be rewritten as an integral over the group itself, as follows:
+
+\begin{theoremB}
+For $a,b\in M_{2\times q}(\mathbb N)$ having the same row sums $A,B$, and $N\geq\max(2,q)$,
+$$(N-1)_A\,(N-1)_B\,I(a,b)=\int_{U_N}\prod_{j=1}^q\gamma_{a^jb^j}(u_{11})\,du,$$
+where $\gamma_{a^jb^j}(t)$ is the Wick moment of order $(a^j,b^j)$ associated to the $2\times2$ matrix having $1-|t|^2$ on the diagonal, and $it\sqrt{1-|t|^2}$, $i\bar{t}\sqrt{1-|t|^2}$ outside.
+\end{theoremB}
+
+As in \cite{gco}, this formula gives short proofs of the flipping, compression and transmutation properties of the two-row integrals. In the $2\times2$ case it leads to a formula for the integrals of $|u_{11}|^{2a}|u_{12}|^{2c}|u_{21}|^{2b}|u_{22}|^{2d}(u_{11}\bar{u}_{12}\bar{u}_{21}u_{22})^e$ in terms of balanced ${}_4F_3$ series, of Racah type, which is the same as the formula for $O_N$ from \cite{gco}, with the parameter $1/2$ replaced by $1$, and with the parity $e\in\{0,1\}$ replaced by an arbitrary number $e\in\mathbb N$, see Theorem 3.2. As in the orthogonal case, the integrals are not, in general, products of factorials, the simplest example being $\int_{U_N}|u_{11}u_{12}u_{21}u_{22}|^2du=(N^2+N+2)/(N^2(N-1)(N+1)(N+2)(N+3))$.
+
+Let us discuss now the regime ``$N$ fixed, degree $\to\infty$''. We denote by $\mathbb I_p$ the all-one $p\times N$ matrix, so that $I(k\mathbb I_p,k\mathbb I_p)$ is the integral of $\prod_{ij}|u_{ij}|^{2k}$ over the first $p$ rows of $U_N$. In polar coordinates, the moduli of the Gaussian entries concentrate when $k\to\infty$, the phases stay uniform, and the conditioning becomes a return problem for a random walk:
+
+\begin{theoremC}
+For $p\geq1$ and $N>2p(p-1)$ we have, with $k\to\infty$,
+$$I(k\mathbb I_p,k\mathbb I_p)\simeq C_{pN}N^{-pNk}k^{-p(N-1)/2},\qquad C_{pN}=\frac{(2\pi)^{p(N-1)/2}\pi^{p(p-1)/2}}{N^{p(2N-2p+1)/2}}\prod_{i=1}^p(N-i)!\cdot\rho_{pN}(0),$$
+where $\rho_{pN}(0)>0$ is the density at $0$ of the random walk $W_{rs}=\sum_{j=1}^Ne^{i(\theta_{rj}-\theta_{sj})}$, indexed by the pairs of rows $r<s$, with the phases $\theta_{ij}$ being independent, and uniform on the unit circle. Also, we have $\rho_{pN}(0)\simeq(\pi N)^{-p(p-1)/2}$ with $N\to\infty$, and at $p=2$ the above formula holds as well for $N=3$ and for $N\geq5$, while at $N=4$ we have $I(k\mathbb I_2,k\mathbb I_2)\simeq\frac{9\pi}{256}4^{-8k}k^{-3}\log k$.
+\end{theoremC}
+
+Here the walk returns to $0$ precisely when the matrix $(e^{i\theta_{ij}})$ is a partial complex Hadamard matrix, so $\rho_{pN}(0)$ is a weighted volume of the manifold of such matrices, when $0$ is a regular value of the walk map. This is a continuous analogue of the counting of the partial Hadamard matrices from \cite{cpl,dll}. At $p=2$ the walk is the planar random walk with $N$ unit steps of Pearson \cite{pea}, the partial Hadamard matrices are the closed polygons with $N$ unit sides, and the logarithm at $N=4$ comes from the degenerate polygons, which are the pairs of rows of the real Hadamard matrix.
+
+In the square case, $p=N$, the density of the walk is no longer bounded near $0$, and the complex Hadamard manifold itself comes into play. With $\delta_N$ being its dimension, after dephasing, and with $D_N$ being the maximum of the defects of the $N\times N$ complex Hadamard matrices, in the sense of \cite{tz2}, our main result is as follows:
+
+\begin{theoremD}
+The integrals $I_N(k)=\int_{U_N}\prod_{ij}|u_{ij}|^{2k}du$ satisfy $I_N(k)\simeq C N^{-N^2k}k^{-\lambda_N}(\log k)^{m_N}$, with $\lambda_N\in\mathbb Q$ and $m_N\in\mathbb N$, and the number $d_N=(N-1)^2-2\lambda_N$, that we call analytic dimension of the complex Hadamard manifold, has the following properties:
+\begin{enumerate}
+\item We have $\max(\delta_N,D_N/2)\leq a_N\leq d_N\leq D_N$, where $a_N$ is an algebraic counterpart of $d_N$, constructed from the defects, from the dimensions of the families of matrices having constant defect, and from the orders up to which the first order deformations extend.
+
+\item We have $a_N=d_N=0$ at $N=2,3,5$, then $a_4=d_4=3/2$, and $a_6\geq4$.
+
+\item If a real Hadamard matrix of order $N$ exists, then $a_N\geq(N-1)(N-2)/4$. If a symmetric conference matrix of order $N$ exists, then $a_N\geq(N-2)^2/6$. Also, if $N=q^n$ with $q$ prime, then $a_N\geq(N-1)(N-q)/(2q)$.
+\end{enumerate}
+\end{theoremD}
+
+Here $\lambda_N$ is the real log canonical threshold of the function $-\sum_{ij}\log(N|u_{ij}|^2)$, in the sense of \cite{lin,wtn}. Thus $d_N$, which is the dimension of the complex Hadamard manifold, as seen by the integrals, does not grow monotonically with $N$, but follows instead the arithmetic of $N$: it vanishes for the first primes, where the Fourier matrix is isolated, and it grows quadratically along the powers of a fixed prime, and along the orders of the real Hadamard matrices and of the conference matrices, where the lower bounds that we prove have leading terms $N^2/4$ and $N^2/6$, these matrices being detected in this way. The estimate for the conference matrices comes from the fact that all their first order deformations extend to the second order, which is not the case for the real Hadamard matrices. This is the unitary shadow of the remainder of $N$ modulo $4$ from \cite{gco}. At $N=4$ the real Hadamard matrix dominates the circle of complex Hadamard matrices passing through it, and we obtain $I_4(k)\simeq C\cdot4^{-16k}k^{-15/4}$, by studying the quartic form which governs the integrand there. At $N=6$, according to the recent classification in \cite{cwt}, we have $d_6=4$ provided that no $6\times 6$ complex Hadamard matrix has defect bigger than $4$, and a random search finds indeed only matrices of defect $0$ and $4$.
+
+The integrals themselves can be asked about $d_N$. Indeed, $\lambda_N$ is the heat capacity at zero temperature of the Gibbs measure on $U_N$ with density proportional to $\prod_{ij}|u_{ij}|^{2k}$, where $k$ is the inverse temperature, and can be measured by Metropolis sampling. The values of $d_N$ obtained in this way are $1.6$, $4.0$, $10.5$, $8.0$, $10.3$, $27.5$, $23.6$, $51.9$ at $N=4,6,8,9,10,12,14,16$, to be compared with the lower bounds $3/2$, $4$, $21/2$, $8$, $32/3$, $55/2$, $24$, $105/2$ for $a_N$, coming from Theorem D, with the remark that the measurements at $N=10,14,16$ are local, around the matrices which produce the bounds. Moreover, at $N=4,8,12$ the Gibbs measure, when cooled from the Haar measure, finds by itself the real Hadamard matrices, and it is the measurement at $N=14$ which led us to the above estimate for the conference matrices. All this is local, finite temperature evidence for $a_N=d_N$ in general, with $d_N=(N-1)(N-2)/4$ whenever a real Hadamard matrix of order $N$ exists, but we have no proof of this, beyond $N=4$.
+
+The paper is organized as follows: 1 contains the general theory, 2-3 deal with the two-row and $2\times2$ cases, 4-5 deal with the asymptotics for $p$ rows, 6-7 deal with the square case, and with the analytic and algebraic dimensions, and 8 contains the thermodynamic measurements.
+
+\medskip
+
+\noindent{\bf AI statement.} This is the 45th recent paper of the second author, who is happy to announce that he has upgraded from Teo 2.0 to Teo 2.1 Lynx.
+
+\section{Gaussian conditioning}
+
+We first recall some basic facts about complex Gaussian matrices. Let $X$ be a $p\times N$ matrix with independent standard complex Gaussian entries, with $E|X_{ij}|^2=1$, and with $p\leq N$. We denote by $x_1,\ldots,x_p\in\mathbb C^N$ its rows, and by $x^{(1)},\ldots,x^{(N)}\in\mathbb C^p$ its columns.
+
+\begin{proposition}
+We have $X=W^{1/2}U$, where $W=XX^*$ is a complex Wishart matrix, of density proportional to $\det W^{N-p}e^{-tr(W)}$, and where $U$ is uniform on the complex Stiefel manifold $V_p(\mathbb C^N)$ of $p\times N$ matrices with orthonormal rows, independent of $W$.
+\end{proposition}
+
+\begin{proof}
+This is well-known, see \cite{mui}. The independence comes from the invariance of the law of $X$ under the right action of $U_N$, which preserves $W$.
+\end{proof}
+
+The law of $U$ in the above statement is the law of the first $p$ rows of a Haar unitary matrix. Now when conditioning $W$ to be diagonal, its density becomes a product, of Gamma densities, whose moments are Pochhammer symbols, and we obtain the following statement:
+
+\begin{proposition}
+Conditionally on $\langle x_k,x_l\rangle=0$ for $k\neq l$, in the sense of the disintegration of the law of $X$ with respect to the off-diagonal entries of $W$, the squared norms $w_k=||x_k||^2$ are independent $\Gamma(N-p+1)$ variables, independent of the normalized rows $x_k/||x_k||$, which are the first $p$ rows of a Haar unitary matrix. Thus, if $a,b$ have the same row sums $A_i$, we have
+$$E\Big[\prod_{ij}X_{ij}^{a_{ij}}\bar{X}_{ij}^{b_{ij}}\,\Big|\,\langle x_k,x_l\rangle=0,\forall k\neq l\Big]=\prod_i(N-p+1)_{A_i}\cdot I(a,b),$$
+relating the conditional moments of the Gaussian matrix $X$ to the integrals over $U_N$.
+\end{proposition}
+
+\begin{proof}
+On the diagonal matrices, the Wishart density becomes $\prod_kw_k^{N-p}e^{-w_k}$, which is the density of independent $\Gamma(N-p+1)$ variables, whose moments are $E[w_k^j]=(N-p+1)_j$. Since $U$ is independent of $W$, and $x_k=\sqrt{w_k}u_k$ when $W$ is diagonal, this gives the result, the row $k$ contributing $w_k^{A_k}$.
+\end{proof}
+
+The conditioning can be performed with Lagrange multipliers, and the Fourier transform of the conditioning factorizes over the columns. Indeed, for $S\in M_p(\mathbb C)$ Hermitian, with $0$ on the diagonal, the following quantity is real, and is a sum over the columns:
+$$\sum_{k\neq l}S_{kl}\langle x_l,x_k\rangle=\sum_{j=1}^Nx^{(j)*}Sx^{(j)}.$$
+
+Thus, when tilting the law of $X$ by $e^{i\,tr(SW)}$, the columns remain independent, each of them becoming a complex Gaussian vector with covariance $(1-iS)^{-1}$, with normalization constant $\det(1-iS)^{-1}$. Here the covariance is not Hermitian, and the Gaussian moments must be understood as follows:
+
+\begin{definition}
+For $c,d\in\mathbb N^p$ having the same sum, and $C\in M_p(\mathbb C)$, we set
+$$\gamma_{cd}(C)=\sum_\sigma\prod_rC_{i_r,j_{\sigma(r)}},$$
+with $i=(1^{c_1},\ldots,p^{c_p})$, $j=(1^{d_1},\ldots,p^{d_p})$, and with the sum over the bijections $\sigma$ of the index set. When $c,d$ have different sums, we set $\gamma_{cd}(C)=0$.
+\end{definition}
+
+By the Wick formula, for $C$ positive definite this is the moment $E[\prod_iZ_i^{c_i}\bar{Z}_i^{d_i}]$ of a centered complex Gaussian vector $Z$ with $E[Z_k\bar{Z}_l]=C_{kl}$, given by a permanent, and in general $\gamma_{cd}(C)$ is the analytic extension of this moment. We can now formulate our main result, as follows:
+
+\begin{theorem}
+For $N>p(p-1)$, and any $a,b\in M_{p\times q}(\mathbb N)$ with $q\leq N$, having the same row sums $A_i$,
+$$I(a,b)=\frac{1}{\prod_i(N-p+1)_{A_i}}\cdot\frac{\int\det(1-iS)^{-N}\prod_j\gamma_{a^jb^j}((1-iS)^{-1})\,dS}{\int\det(1-iS)^{-N}\,dS},$$
+with the integrals over the Hermitian $S\in M_p(\mathbb C)$ having $0$ on the diagonal, with $a^j,b^j$ being the columns of $a,b$, and with $\det(1-iS)^{-N}=\exp[-N\,tr\log(1-iS)]$, the branch being continued from $S=0$.
+\end{theorem}
+
+\begin{proof}
+By Fourier inversion, the conditional expectation in Proposition 1.2 is the ratio of the Fourier integrals of $E[\prod X_{ij}^{a_{ij}}\bar{X}_{ij}^{b_{ij}}e^{i\,tr(SW)}]$ and $E[e^{i\,tr(SW)}]$, over the multipliers $S$, and these quantities factorize over the columns, as explained above. As for the convergence, we have $||(1-iS)^{-1}||\leq1$, so the factors $\gamma_{a^jb^j}$ are bounded, and $|\det(1-iS)|=\prod_\lambda(1+\lambda^2)^{1/2}\geq(1+||S||^2)^{1/2}$, with $||S||$ being the Hilbert-Schmidt norm, so the integrals converge absolutely when $N$ is bigger than the real dimension $p(p-1)$ of the space of multipliers.
+\end{proof}
+
+This is the unitary analogue of the main formula in \cite{gco}, and in the orthogonal case the multipliers were real symmetric, with the power $N/2$ instead of $N$, in the usual $\beta$-pattern. The same method applies to the symplectic group $Sp_N$, with quaternionic Gaussian entries. We have checked Theorem 1.4 at $p=3$ with the program threerows.py, by numerical cubature over the 3 complex multipliers, against the exact Weingarten formula, computed with the program unitary.py by inverting the Gram matrices of the permutations.
+
+As in \cite{gco}, the zero diagonal of the multipliers breaks the invariance of the problem under the conjugation by $U_p$, and this can be fixed by conditioning the whole Gram matrix. The resulting weight $e^{-i\,tr(S)}\det(1-iS)^{-N}$ is of the type considered by Hua \cite{hua}, and studied in detail by Neretin \cite{ne1,ne2}, and at $p=2$ a generating integral of this type appears in \cite{cki}. We have:
+
+\begin{theorem}
+For $N>p^2$, and any $a,b\in M_{p\times q}(\mathbb N)$ with $q\leq N$, we have
+$$I(a,b)=\frac{\int e^{-i\,tr(S)}\det(1-iS)^{-N}\prod_j\gamma_{a^jb^j}((1-iS)^{-1})\,dS}{\int e^{-i\,tr(S)}\det(1-iS)^{-N}\,dS},$$
+with the integrals over all the Hermitian matrices $S\in M_p(\mathbb C)$, the weight in the integrals being invariant under the conjugation by $U_p$.
+\end{theorem}
+
+\begin{proof}
+Conditionally on $W=1$ the matrix $X$ is uniform on $V_p(\mathbb C^N)$, by Proposition 1.1, so $I(a,b)$ is the ratio of the Fourier integrals of $E[\prod X_{ij}^{a_{ij}}\bar{X}_{ij}^{b_{ij}}e^{i\,tr(S(W-1))}]$ and $E[e^{i\,tr(S(W-1))}]$, over all Hermitian $S$, and we can conclude as in the proof of Theorem 1.4, the space of multipliers having now real dimension $p^2$. As a check, at $p=1$ the formula reads $E[|u_{11}|^{2a}]=a!\int e^{-is}(1-is)^{-(N+a)}ds/\int e^{-is}(1-is)^{-N}ds$, and the Fourier transform of the Gamma laws gives indeed $a!/(N)_a$.
+\end{proof}
+
+\section{The two-row formulae}
+
+At $p=2$ there is only one multiplier, namely a complex number $h=se^{i\varphi}$, and the integral over it can be rewritten as an integral over the group itself. Indeed, the covariance is given by the following formula, with $x=s^2/(1+s^2)$:
+$$(1-iS)^{-1}=\frac{1}{1+s^2}\begin{pmatrix}1&ih\\ i\bar{h}&1\end{pmatrix}=\begin{pmatrix}1-x&it\sqrt{1-x}\\ i\bar{t}\sqrt{1-x}&1-x\end{pmatrix},\qquad t=\sqrt{x}e^{i\varphi}.$$
+
+Also, the weight becomes $(1+s^2)^{-N}s\,ds\,d\varphi$, which is proportional to $(1-x)^{N-2}dx\,d\varphi$. Thus $x$ follows the law $Beta(1,N-1)$, which is the law of $|u_{11}|^2$ over $U_N$, and $t$ is distributed as $u_{11}$, its law being proportional to $(1-|t|^2)^{N-2}d^2t$ on the unit disk. Here are these laws, as functions of $|t|$:
+
+\begin{center}
+\begin{tikzpicture}[xscale=5,yscale=1.4]
+\draw[->] (0,0) -- (1.1,0) node[right] {$|t|$};
+\draw[->] (0,0) -- (0,2.3);
+\draw[thick,magenta,domain=0:1,samples=60] plot (\x,{2*\x});
+\draw[thick,magenta!70,domain=0:1,samples=60] plot (\x,{6*\x*(1-\x*\x)^2});
+\draw[thick,magenta!40,domain=0:1,samples=60] plot (\x,{14*\x*(1-\x*\x)^6});
+\node at (0.85,1.95) {\small$N=2$};
+\node at (0.62,1.55) {\small$N=4$};
+\node at (0.42,2.1) {\small$N=8$};
+\node[below] at (1,0) {\small$1$};
+\end{tikzpicture}
+\end{center}
+
+With these remarks in hand, Theorem 1.4 at $p=2$ takes the following form, which is the unitary analogue of the two-row formula from \cite{gco}:
+
+\begin{theorem}
+For any $a,b\in M_{2\times q}(\mathbb N)$ having the same row sums $A,B$, and any $N\geq\max(2,q)$,
+$$(N-1)_A\,(N-1)_B\,I(a,b)=\int_{U_N}\prod_{j=1}^q\gamma_{a^jb^j}(u_{11})\,du,$$
+where $\gamma_{a^jb^j}(t)=\gamma_{a^jb^j}(C_t)$, with $C_t$ being the above matrix, with entries $1-|t|^2$, $it\sqrt{1-|t|^2}$, $i\bar{t}\sqrt{1-|t|^2}$, $1-|t|^2$.
+\end{theorem}
+
+\begin{proof}
+This follows from Theorem 1.4 and the above discussion, the zero-diagonal determinant being $1+s^2$, so that the integrals converge absolutely for any $N\geq2$.
+\end{proof}
+
+Observe that $C_t$ is not Hermitian, so that for $t\neq0$ there is no Gaussian pair having this covariance, and that $C_{12}C_{21}=-x(1-x)$, the minus sign being responsible for the signs in the $2\times2$ formulae below. In the case of the moduli, that is, of the columns with $a^j=b^j$, the column factors are hypergeometric polynomials, as follows:
+
+\begin{proposition}
+For $a,b\in\mathbb N$ and $x=|t|^2$, with $E$ standing for the Wick moments associated to the matrix $C_t$, as in Definition 1.3, and with $X,Y$ standing for the 2 coordinates, we have
+$$\frac{E[|X|^{2a}|Y|^{2b}]}{a!\,b!}=(1-x)^{a+b}\,{}_2F_1\Big(-a,-b;1;\frac{-x}{1-x}\Big)=(1-x)^b\,{}_2F_1(-a,b+1;1;x),$$
+which are polynomials of degree $a+b$ in $x$, symmetric in $a,b$.
+\end{proposition}
+
+\begin{proof}
+By the Wick formula, if $r$ variables $X$ are matched with variables $\bar{Y}$, then $r$ variables $Y$ are matched with variables $\bar{X}$, and this gives $\sum_r\binom{a}{r}^2\binom{b}{r}^2r!^2(a-r)!(b-r)!(-x)^r(1-x)^{a+b-r}$, which is the first formula. The second one follows from the first one via the Pfaff transformation.
+\end{proof}
+
+Since the law of $x$ is $Beta(1/2,(N-1)/2)$ over $O_N$, and $Beta(1,N-1)$ over $U_N$, and since the lower parameter in the above hypergeometric polynomials is $1/2$ over $O_N$, and $1$ over $U_N$, this is the usual $\beta$-pattern, with parameter $\beta/2$. The program unitary.py implements Theorem 2.1, and checks it against the exact Weingarten formula. As a first application, we have the following result, where $J_N(a,b)$ denotes the right hand side of Theorem 2.1, the compression property being related to the fan relations from \cite{au1}:
+
+\begin{theorem}
+The two-row integrals over $U_N$ have the following properties:
+\begin{enumerate}
+\item Flipping: $J_N(a,b)$ is invariant under exchanging the rows of a column $j$ with $a^j=b^j$.
+
+\item Compression: columns $|u_{1j}|^{2r_1},\ldots,|u_{1j}|^{2r_s}$ can be merged into a column $|u_{1j}|^{2r}$, with $r=\sum_ir_i$, up to the factor $\prod_ir_i!/r!$.
+
+\item Transmutation: appending a column $|u_{1j}|^{2r}$ multiplies $J_{N+r}(a,b)$ by $r!(N-1)_r/(N)_r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), the column factor of such a column is symmetric in its 2 exponents, by Proposition 2.2. For (2), the column factor of $|X|^{2r}$ is $r!(1-|t|^2)^r$. For (3), this factor is absorbed into the law of $u_{11}$, which is proportional to $(1-|t|^2)^{N-2}d^2t$, and the normalization comes from $E[(1-x)^r]=(N-1)_r/(N)_r$, for $x\sim Beta(1,N-1)$.
+\end{proof}
+
+\section{Hypergeometric aspects}
+
+In this section we discuss the $2\times2$ case. The $2\times2$ matrices $a,b$ having the same row and column sums are those with $a-b=e\begin{pmatrix}1&-1\\ -1&1\end{pmatrix}$, with $e\in\mathbb Z$, and up to complex conjugation we can assume $e\geq0$. Thus, the $2\times2$ integrals over $U_N$ are the following quantities, with $a,b,c,d,e\in\mathbb N$:
+$$I_e(a,b,c,d)=\int_{U_N}|u_{11}|^{2a}|u_{12}|^{2c}|u_{21}|^{2b}|u_{22}|^{2d}(u_{11}\bar{u}_{12}\bar{u}_{21}u_{22})^e\,du.$$
+
+By Theorem 2.1 and Proposition 2.2, these are one-variable integrals of products of Jacobi polynomials. With $R_n^{(\alpha,\beta)}(x)={}_2F_1(-n,n+\alpha+\beta+1;\alpha+1;x)$, orthogonal on $[0,1]$ with respect to $x^\alpha(1-x)^\beta dx$, the moduli column factors are $(1-x)^bR_a^{(0,b-a)}(x)$, and we have:
+
+\begin{proposition}
+For $a,b,c,d\in\mathbb N$ we have the formula
+$$\frac{(N-1)_{a+c}(N-1)_{b+d}}{a!\,b!\,c!\,d!}\,I_0(a,b,c,d)=E\left[(1-x)^{b+d}R_a^{(0,b-a)}(x)R_c^{(0,d-c)}(x)\right],$$
+with the expectation over $x\sim Beta(1,N-1)$, the law of $|u_{11}|^2$.
+\end{proposition}
+
+\begin{proof}
+This is Theorem 2.1 at $q=2$, combined with Proposition 2.2.
+\end{proof}
+
+For $e\geq1$, the 2 columns contain in addition the factors $X^e\bar{Y}^e$ and $\bar{X}^eY^e$. By counting the crossed contractions, and by using the Pfaff transformation, as in the proof of Proposition 2.2, the column factor of $|X|^{2a}|Y|^{2b}X^e\bar{Y}^e$ is, with $h=e+1$,
+$$C_{12}^e\cdot\frac{(a+e)!\,(b+e)!}{e!}\,(1-x)^b\,{}_2F_1(-a,b+h;h;x),$$
+and similarly for the other column, with $C_{21}^e$. Since $(C_{12}C_{21})^e=(-x(1-x))^e$, the law of $x$ gets modified into $Beta(1+e,N-1+e)$. Then, exactly as in \cite{gco}, the expansion in the Jacobi basis of this new law, and Whipple's transformation, lead to the following result:
+
+\begin{theorem}
+For $a,b,c,d,e\in\mathbb N$, with $M=N-1+e$, $h=1+e$ and $S=a+b+c+d$, we have
+$$I_e(a,b,c,d)=\varepsilon_eP\cdot{}_4F_3\left(\begin{matrix}-a,\ -c,\ M+b+d,\ N-2\\ M+b,\ M+d,\ -e-a-c\end{matrix};1\right),$$
+with $\varepsilon_e=(-1)^e(e!)^3/((N-1)_e(N)_{2e})$, and with the following prefactor,
+$$P=\frac{(h)_b(h)_d(h)_{a+c}(M+b)_c(M+d)_a}{(M)_{a+c}(N+2e)_S},$$
+the ${}_4F_3$ series being balanced, of Racah type.
+\end{theorem}
+
+\begin{proof}
+Set $B=M+b+d$ and $K=h+B-1$. After removing the factorials, the integral is, up to $\varepsilon_e$ and to the beta mass, the expectation of $J_{ab}J_{cd}$ with respect to the law $Beta(h,B)$, where $J_{ab}(x)={}_2F_1(-a,b+h;h;x)$. The Jacobi polynomials $R_j(x)={}_2F_1(-j,j+K;h;x)$ are orthogonal for this law, and with $A_j=E[J_{ab}R_j]$, Rodrigues' formula, $j$ integrations by parts and the Chu-Vandermonde summation give, for $0\leq j\leq a$,
+$$A_0=\frac{(B-b)_a}{(h+B)_a},\quad\frac{A_j}{A_0}=\frac{(-1)^j(-a)_j(b+h)_j(B)_j}{(h)_j(B-b)_j(h+B+a)_j},\quad E[R_j^2]=\frac{j!(B)_j}{(h)_j(K)_j}\cdot\frac{K}{K+2j}.$$
+
+With $A_j'$ being the coefficients for $(c,d)$, orthogonality gives $E[J_{ab}J_{cd}]=\sum_jA_jA_j'/E[R_j^2]$, which is a terminating very-well-poised ${}_7F_6$ series, and Whipple's transformation \cite{aar,bai}, with $-a$ terminating and $b+h,d+h$ paired, turns it into the balanced ${}_4F_3$ series in the statement. The constant $\varepsilon_e$ is the value at $a=b=c=d=0$, which is $e!^2(N-1)_e^{-2}E[(-x(1-x))^e]$, with $x\sim Beta(1,N-1)$, as claimed.
+\end{proof}
+
+As in \cite{gco}, by applying Whipple's transformation backwards, we obtain a very-well-poised series, which is symmetric under the permutations of $a,b,c,d$ preserving the pairing $\{a,d\},\{b,c\}$:
+
+\begin{theorem}
+With notations as above, $\alpha=N-2+e$, and products over $x\in\{a,b,c,d\}$, we have
+$$I_e(a,b,c,d)=\varepsilon_eP'\cdot{}_7F_6\left(\begin{matrix}\alpha,\ 1+\frac{\alpha}{2},\ N-2,\ -a,\ -b,\ -c,\ -d\\ \frac{\alpha}{2},\ 1+e,\ M+a,\ M+b,\ M+c,\ M+d\end{matrix};1\right),$$
+the series being very-well-poised, with prefactor $P'=(M)_{a+d}(M)_{b+c}(N+2e)_S^{-1}\prod_x(h)_x/(M)_x$, and being understood as a limit at $\alpha=0$, that is, at $(N,e)=(2,0)$.
+\end{theorem}
+
+\begin{proof}
+Whipple's transformation, applied to this series, with leading parameter $\alpha=M-1$, with the terminating parameter $-a$, with the parameters $-b,-d$ paired, and with the parameters $N-2,-c$ kept, produces the ${}_4F_3$ series of Theorem 3.2, with the multiplier $(M)_a(h+c)_a/((h)_a(M+c)_a)$, and multiplying $P'$ by this multiplier gives $P$.
+\end{proof}
+
+At $(N,e)=(2,0)$ the limit convention is the same as in \cite{gco}, the factor $(\alpha)_j(1+\alpha/2)_j/(\alpha/2)_j$ tending to $2\cdot j!$, for $j\geq1$. The program racah.py checks Theorems 3.2 and 3.3 against Theorem 2.1, in exact arithmetic, for all $a,b,c,d\leq2$, $e\leq3$ and $N=2,3,4,5,7,10$, which is 1944 cases, and also checks the formulae for $A_j$ and $E[R_j^2]$ from the proof of Theorem 3.2. Observe that at $e=0$ the very-well-poised series has a repeated parameter, $\alpha=N-2$. On the other hand, the ${}_4F_3$ series is not summable in general, and here are a few values, the denominators being products of linear factors in $N$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$(a,b,c,d)$&numerator of $I_0(a,b,c,d)$&denominator of $I_0(a,b,c,d)$\\
+\hline
+$(1,1,1,1)$&$N^2+N+2$&$N^2(N-1)(N+1)(N+2)(N+3)$\\
+\hline
+$(2,1,1,1)$&$2(N^2+2N+4)$&$N^2(N-1)(N+1)(N+2)(N+3)(N+4)$\\
+\hline
+$(2,2,1,1)$&$4(N^2+3N+8)$&$N^2(N-1)(N+1)(N+2)(N+3)(N+4)(N+5)$\\
+\hline
+\end{tabular}
+\end{center}
+
+We see that irreducible quadratic factors appear in the numerators, and we obtain the following statement, which is the unitary analogue of the corresponding result from \cite{gco}:
+
+\begin{theorem}
+The integrals $I_e(a,b,c,d)$ over $U_N$ are not, in general, of the form $\lambda\mu^N\prod_i\Gamma(N+\alpha_i)^{\pm1}$, with $\lambda,\mu,\alpha_i$ real. For instance, we have
+$$\int_{U_N}|u_{11}u_{12}u_{21}u_{22}|^2\,du=\frac{N^2+N+2}{N^2(N-1)(N+1)(N+2)(N+3)},$$
+with the numerator being irreducible over $\mathbb Q$, its roots being $(-1\pm i\sqrt{7})/2$.
+\end{theorem}
+
+\begin{proof}
+The formula follows from Theorem 3.2, the ${}_4F_3$ series having 2 terms, and equal to $(N^2+N+2)/(2N^2)$. For a function $f$ of the above form, $f(N+1)/f(N)=\mu\prod_i(N+\alpha_i)^{\pm1}$ is a rational function with real zeros and poles, while for the above integral this quotient has the nonreal zeros $(-3\pm i\sqrt{7})/2$, which do not cancel, the other factors being linear.
+\end{proof}
+
+\section{Legendre polynomials}
+
+We discuss now the regime ``$N$ fixed, degree $\to\infty$''. We restrict attention to the two-row integrals with all exponents equal, namely $I(k\mathbb I_2,k\mathbb I_2)$, with $\mathbb I_p$ being the all-one $p\times N$ matrix. In this case all the column factors are equal, and they are given by Legendre polynomials, as follows:
+
+\begin{proposition}
+With $t=u_{11}$, and with $P_k$ being the Legendre polynomials, we have
+$$(N-1)_{kN}^2\,I(k\mathbb I_2,k\mathbb I_2)=(k!)^{2N}\int_{U_N}\Big((1-|t|^2)^kP_k(1-2|t|^2)\Big)^Ndu,$$
+the integrand depending only on the modulus of the first entry of $u\in U_N$.
+\end{proposition}
+
+\begin{proof}
+By Proposition 2.2 the column factor is $(k!)^2(1-x)^{2k}\sum_m\binom{k}{m}^2z^m$, with $z=-x/(1-x)$, and we can use the formula $\sum_m\binom{k}{m}^2z^m=(1-z)^kP_k(\frac{1+z}{1-z})$, see \cite{aar,sze}.
+\end{proof}
+
+The program legendre.py computes the exact values of $I(k\mathbb I_2,k\mathbb I_2)$ with this formula, checked against Theorem 2.1 for small $k$. Here is the column factor, at $k=5$, as a function of $|t|$, extended by symmetry to $[-1,1]$, along with its envelope $(1-|t|^2)^k$:
+
+\begin{center}
+\begin{tikzpicture}[xscale=4,yscale=1.6]
+\draw[->] (-1.1,0) -- (1.15,0) node[right] {$|t|$};
+\draw[->] (0,-0.4) -- (0,1.25);
+\draw[magenta!40,thick,domain=-1:1,samples=60] plot (\x,{(1-\x*\x)^5});
+\draw[magenta,thick,smooth] plot coordinates {(-1,0) (-0.95,0) (-0.9,0) (-0.85,0) (-0.8,-0.002) (-0.75,-0.003) (-0.7,0.001) (-0.65,0.017) (-0.6,0.037) (-0.55,0.046) (-0.5,0.021) (-0.45,-0.045) (-0.4,-0.139) (-0.35,-0.218) (-0.3,-0.229) (-0.25,-0.132) (-0.2,0.083) (-0.15,0.379) (-0.1,0.685) (-0.05,0.915) (0,1) (0.05,0.915) (0.1,0.685) (0.15,0.379) (0.2,0.083) (0.25,-0.132) (0.3,-0.229) (0.35,-0.218) (0.4,-0.139) (0.45,-0.045) (0.5,0.021) (0.55,0.046) (0.6,0.037) (0.65,0.017) (0.7,0.001) (0.75,-0.003) (0.8,-0.002) (0.85,0) (0.9,0) (0.95,0) (1,0)};
+\node[below] at (-1,0) {\small$-1$}; \node[below] at (1,0) {\small$1$};
+\end{tikzpicture}
+\end{center}
+
+Let us look now at the asymptotics, heuristically. By the Mehler-Heine formula \cite{sze}, near $t=0$ we have $P_k(1-2|t|^2)\simeq J_0(2k|t|)$, and $J_0(2k|t|)$ is the average of $e^{2ik\,Re(\bar{v}t)}$ over the unit complex numbers $v$. Thus, the $N$-th power produces the modes $e^{2ik\,Re(\bar{w}t)}$, with $w=v_1+\ldots+v_N$ being the endpoint of a planar walk with $N$ unit steps, and the mode $w=0$, which gives the rate $N^{-2N}$, is present for any $N\geq2$. Here are some closed walks, for $N=3$, and for $N=4$, with a degenerate one:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[magenta,thick,->] (0,0) -- (1,0); \draw[magenta,thick,->] (1,0) -- (0.5,0.866); \draw[magenta,thick,->] (0.5,0.866) -- (0,0);
+\fill[magenta] (0,0) circle (1.5pt);
+\node at (0.5,-0.6) {\small$N=3$};
+\begin{scope}[xshift=3cm]
+\draw[magenta,thick,->] (0,0) -- (1,0); \draw[magenta,thick,->] (1,0) -- (1.5,0.866); \draw[magenta,thick,->] (1.5,0.866) -- (0.5,0.866); \draw[magenta,thick,->] (0.5,0.866) -- (0,0);
+\fill[magenta] (0,0) circle (1.5pt);
+\node at (0.75,-0.6) {\small$N=4$};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\draw[magenta,thick,->] (0,0.05) -- (1,0.05); \draw[magenta,thick,->] (1,0.05) -- (2,0.05); \draw[magenta!60,thick,->] (2,-0.05) -- (1,-0.05); \draw[magenta!60,thick,->] (1,-0.05) -- (0,-0.05);
+\fill[magenta] (0,0) circle (1.5pt);
+\node at (1,-0.6) {\small$N=4$, degenerate};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+In the orthogonal case, the walks were the $\pm1$ walks on the real line, which can close only when $N$ is even, and this was responsible for the parity phenomena in \cite{gco}. In the unitary case there is no such obstruction, and we have the following result, which computes the maximum of the integrand on the first $2$ rows:
+
+\begin{theorem}
+The maximum of $\prod_j|x_j|^2|y_j|^2$ over the orthonormal pairs $x,y\in\mathbb C^N$ is $N^{-2N}$, attained precisely when $|x_j|=|y_j|=1/\sqrt{N}$ for any $j$, and $\sum_jx_j\bar{y}_j=0$, that is, when the numbers $N x_j\bar{y}_j$ form a closed polygon with $N$ unit sides. More generally, for $p\leq N$ we have $\lim_kI(k\mathbb I_p,k\mathbb I_p)^{1/k}=N^{-pN}$.
+\end{theorem}
+
+\begin{proof}
+By AM-GM on each row we have $\prod_j|x_j|^2\leq N^{-N}$, with equality precisely when $|x_j|^2=1/N$ for any $j$, and the same for $y$, and the orthogonality condition becomes then the closing condition for the polygon. For $p$ rows, the same argument shows that the maximum of $\prod_{ij}|u_{ij}|^2$ on $V_p(\mathbb C^N)$ is at most $N^{-pN}$, and this value is attained by the first $p$ rows of the Fourier matrix $F_N=(w^{ij})/\sqrt{N}$, with $w=e^{2\pi i/N}$. Finally, the limits are the maxima, because the $L^k$ norms converge to the sup norm.
+\end{proof}
+
+\section{Random walk asymptotics}
+
+In this section we compute the exact asymptotics of $I(k\mathbb I_p,k\mathbb I_p)$, with $k\to\infty$. The idea is to use the Gaussian conditioning from Section 1 in polar coordinates: the moduli of the Gaussian entries will concentrate, the phases will stay uniform, and the conditioning will become a return problem for a random walk. Let us start with:
+
+\begin{definition}
+Given $p\leq N$, the Gram walk is the random vector $W=(W_{rs})_{r<s}\in\mathbb C^{p(p-1)/2}$, where
+$$W_{rs}=\sum_{j=1}^Ne^{i(\theta_{rj}-\theta_{sj})},$$
+with $\theta_{ij}$, where $i\leq p$ and $j\leq N$, being independent uniform phases. We denote by $\rho_{pN}$ its density with respect to the Lebesgue measure of $\mathbb C^{p(p-1)/2}=\mathbb R^{p(p-1)}$, when this density exists.
+\end{definition}
+
+Observe that $W$ is a sum of $N$ independent steps, one for each column, each step being uniform on a torus of dimension $p-1$. The entries of $W$ are the scalar products between the rows of the matrix $(e^{i\theta_{ij}})$, so the walk returns to $0$ precisely when this matrix is a partial complex Hadamard matrix. At $p=2$ this is the planar random walk with $N$ unit steps, going back to Pearson \cite{pea}, whose density $p_N=\rho_{2N}$ is studied in detail in \cite{bsw}. More generally, we can consider the Gram vectors of the matrices having uniform phases, and random moduli, and Theorem 1.4 takes the following form:
+
+\begin{proposition}
+For $N>p(p-1)$ and any $k\in\mathbb N$ we have the formula
+$$I(k\mathbb I_p,k\mathbb I_p)=\frac{(k!)^{pN}}{((N-p+1)_{kN})^p}\cdot\frac{\rho^k_{pN}(0)}{\rho^0_{pN}(0)},$$
+where $\rho^k_{pN}$ is the density of the vector $G_{rs}=\sum_jm_{rj}m_{sj}e^{i(\theta_{rj}-\theta_{sj})}$, with $r<s$, with the phases $\theta_{ij}$ being uniform, the squared moduli $m_{ij}^2$ following the law $\Gamma(k+1)$, and all these variables being independent. Also, we have $\rho^0_{pN}(0)=\pi^{-p(p-1)/2}\prod_{i=1}^p(N-p)!/(N-i)!$.
+\end{proposition}
+
+\begin{proof}
+The entries of the Gaussian matrix $X$ from Section 1 are $X_{ij}=m_{ij}e^{i\theta_{ij}}$, with the phases being uniform, the squared moduli following the exponential law $\Gamma(1)$, and all these variables being independent, and $G$ is then the off-diagonal part of the Wishart matrix $XX^*$. By Proposition 1.2, the quantity $((N-p+1)_{kN})^pI(k\mathbb I_p,k\mathbb I_p)$ is the conditional expectation of $\prod_{ij}m_{ij}^{2k}$ given $G=0$, which is the quotient of the densities at $0$ of $G$ with respect to the measure weighted by $\prod_{ij}m_{ij}^{2k}$, and with respect to the original measure, these densities being continuous, by the proof of Theorem 1.4. Since weighting the law $\Gamma(1)$ by $m^{2k}/k!$ gives the law $\Gamma(k+1)$, we obtain the formula. Finally, the density of $V=XX^*$ is $\det V^{N-p}e^{-tr(V)}/(\pi^{p(p-1)/2}\prod_{i=1}^p(N-i)!)$, see \cite{mui}, and integrating over the diagonal matrices gives $\rho^0_{pN}(0)$.
+\end{proof}
+
+At $p=2$ the steps of $G$ are $m_1m_2e^{i\theta}$, and by using the Laguerre and Legendre polynomials we obtain that their characteristic function is $E[J_0(|\xi|m_1m_2)]=(1-x)^{k+1}P_k(1-2x)$, with $x=|\xi|^2/(4+|\xi|^2)$. Thus the Legendre column factor from Proposition 4.1 is the characteristic function of a step, the multiplier is the Fourier variable of the walk, and Proposition 5.2 is Proposition 4.1. In general now, when $k\to\infty$ the moduli concentrate around $\sqrt{k}$, and we obtain:
+
+\begin{theorem}
+For $p\geq1$ and $N>2p(p-1)$ we have, with $k\to\infty$,
+$$I(k\mathbb I_p,k\mathbb I_p)\simeq C_{pN}N^{-pNk}k^{-p(N-1)/2},\qquad C_{pN}=\frac{(2\pi)^{p(N-1)/2}\pi^{p(p-1)/2}}{N^{p(2N-2p+1)/2}}\prod_{i=1}^p(N-i)!\cdot\rho_{pN}(0),$$
+where $\rho_{pN}$ is the density of the Gram walk, which is continuous, with $\rho_{pN}(0)>0$.
+\end{theorem}
+
+\begin{proof}
+Set $d=p(p-1)$, and write $m_{ij}=\sqrt{k}a_{ij}$, so that $G=k\widetilde{G}$, with $\widetilde{G}_{rs}=\sum_ja_{rj}a_{sj}e^{i(\theta_{rj}-\theta_{sj})}$, and $\rho^k_{pN}(0)=k^{-d}\widetilde{\rho}_k(0)$, with $\widetilde{\rho}_k$ being the density of $\widetilde{G}$. We proceed in 3 steps, as follows.
+
+(1) Conditionally on the moduli, $\widetilde{G}$ is a sum of $N$ independent steps, with characteristic functions $\psi_j(\xi)$, where $\xi\in\mathbb C^{d/2}$. We claim that $|\psi_j(\xi)|\leq c(1+\mu_j|\xi|)^{-1/2}$, with $\mu_j=\min_{r<s}a_{rj}a_{sj}$, and with $c$ depending only on $p$. Indeed, choose $r<s$ with $|\xi_{rs}|$ maximal. Integrating first over $\theta_{rj}$ gives $|\psi_j(\xi)|\leq E|J_0(|z|)|$, where $z=a_{rj}a_{sj}\xi_{rs}e^{i\theta_{sj}}+z'$, with $z'$ not depending on $\theta_{sj}$. Since $|J_0(t)|\leq c(1+t)^{-1/2}$ and $|z|\geq a_{rj}a_{sj}|\xi_{rs}|\,|\sin(\theta_{sj}-\beta)|$ for a suitable $\beta$, the claim follows by averaging over $\theta_{sj}$, the function $|\sin|^{-1/2}$ being integrable.
+
+(2) With $\mu=\min_j\mu_j$ we obtain $\prod_j|\psi_j(\xi)|\leq c^N(1+\mu|\xi|)^{-N/2}$, which is integrable on $\mathbb R^d$, because $N/2>d$. Thus, conditionally on the moduli, $\widetilde{G}$ has a continuous density, whose value at $0$ is $(2\pi)^{-d}\int\prod_j\psi_j(\xi)d\xi$, which depends continuously on the moduli, and is bounded by $c'\mu^{-d}$. Now the variables $a_{ij}^2$ follow the law $\Gamma(k+1)/k$, so they converge to $1$ in probability, and their negative moments of any fixed order converge to $1$ as well. By uniform integrability we obtain $\widetilde{\rho}_k(0)\to\rho_{pN}(0)$.
+
+(3) By the Stirling formula we have $(k!)^{pN}\simeq(2\pi k)^{pN/2}(k/e)^{pNk}$ and
+$$(N-p+1)_{kN}=\frac{(kN+N-p)!}{(N-p)!}\simeq\sqrt{2\pi kN}\left(\frac{kN}{e}\right)^{kN}\frac{(kN)^{N-p}}{(N-p)!}.$$
+
+Thus Proposition 5.2 gives the result, the power of $k$ being $pN/2-p/2-p(N-p)-p(p-1)=-p(N-1)/2$, and the factorials $(N-p)!$ coming from the Stirling formula and from $\rho^0_{pN}(0)$ canceling.
+
+(4) It remains to prove that $\rho_{pN}(0)>0$, at $p\geq2$. Consider the first $p$ rows of the Fourier matrix, $\theta_{rj}=2\pi rj/N$ with $r=0,\ldots,p-1$, where $W=0$. The differential of $W$ at this point maps a variation $h$ of the phases to the numbers $i(\widehat{h}_r(s-r)-\widehat{h}_s(s-r))$, with $\widehat{h}_r(m)=\sum_jh_{rj}w^{-mj}$ and $w=e^{2\pi i/N}$. For any $m=1,\ldots,p-1$ the pairs $(r,r+m)$ form a forest, so the differences $\widehat{h}_r(m)-\widehat{h}_{r+m}(m)$ can be prescribed, by a suitable choice of the Fourier coefficients $\widehat{h}_r(m)$, and since $N\geq2p-1$, the frequencies $\pm1,\ldots,\pm(p-1)$ are distinct modulo $N$, so these coefficients can be prescribed, with $h_r\in\mathbb R^N$. Thus the differential is onto, and the image by $W$ of the uniform measure on a neighborhood of our point has a density which is bounded from below near $0$.
+\end{proof}
+
+As a first comment, the power of $k$ is the one predicted by Laplace's method on the Stiefel manifold $V_p(\mathbb C^N)$, of real dimension $2pN-p^2$, the set of maximum points having dimension $pN-p(p-1)$, and so codimension $p(N-1)$. Also, in the joint exponent behind Theorem 1.4, the stationary points above the maximum points have multiplier $S=0$, for any $N$, in contrast with the orthogonal case, where this happened at $p=3$ only for $4|N$, see \cite{gco}. At $p=1$ we have $\rho_{1N}=1$, and we recover the asymptotics of the integrals over the sphere, namely $(k!)^N(N-1)!/(kN+N-1)!$. At $p=2$ we can say more:
+
+\begin{theorem}
+For $N=3$ and for $N\geq5$ we have $I(k\mathbb I_2,k\mathbb I_2)\simeq C_NN^{-2Nk}k^{-(N-1)}$, with
+$$C_N=2^{N-1}\pi^N(N-1)!(N-2)!N^{3-2N}p_N(0),\qquad p_N(0)=\frac{1}{2\pi}\int_0^\infty J_0(t)^Nt\,dt,$$
+where $p_N(0)$ is the density at $0$ of the planar random walk with $N$ unit steps. In particular $C_3=8\pi/(27\sqrt{3})$, and at $N=2$ we have $I(k\mathbb I_2,k\mathbb I_2)=((2k)!)^2/(4k+1)!\simeq\frac{\sqrt{2\pi}}{4}16^{-k}k^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+For $N\geq5$ this is Theorem 5.3 at $p=2$, the formula of $p_N(0)$ coming by Fourier inversion, the characteristic function of a unit step being $J_0(|\xi|)$. At $N=3$ the product of the 3 characteristic functions is no longer absolutely integrable, but the density at $0$ of the sum of 3 planar steps of lengths $l_1,l_2,l_3$ is $1/(4\pi^2A)$, with $A$ being the area of the triangle with sides $l_1,l_2,l_3$, see \cite{wat}. This density is not bounded, when the triangle degenerates, and we must localize. Fix a small cube around the point where all the moduli $a_{ij}$ are $1$. The density of the law of $a_{ij}$, divided by its value at $k=1$, is $c_k(a^2e^{1-a^2})^{k-1}$, with $c_k$ of order $\sqrt{k}$, and since $a^2e^{1-a^2}<1$ for $a\neq1$, outside the cube one of these factors is exponentially small, the other ones being at most $c_k$. Now the conditional density being positive, with finite integral with respect to the laws at $k=1$, by Proposition 5.2, the contribution of the complement of the cube is exponentially small. On the cube the triangles are uniformly nondegenerate, the density $1/(4\pi^2A)$ is bounded and continuous, and we can conclude as before, with $p_3(0)=1/(\pi^2\sqrt{3})$. At $N=2$ we have $V_2(\mathbb C^2)=U_2$, and $|u_{11}|^2=|u_{22}|^2=1-|u_{12}|^2=1-|u_{21}|^2$ is uniform on $[0,1]$, so the integral is $\int_0^1x^{2k}(1-x)^{2k}dx=((2k)!)^2/(4k+1)!$, and the estimate follows from the Stirling formula.
+\end{proof}
+
+The program laplace.py computes $p_N(0)$ numerically, for $N\geq5$, and compares Theorem 5.4 with the values of the integrals at $k=2560,5120$, obtained by numerical quadrature in Proposition 4.1, and checked against the exact values computed by legendre.py for $k\leq640$, with Richardson extrapolation in $1/k$. Here are the results, the convergence at $N=6$ being slower:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$N$&3&5&6&7&8\\
+\hline
+$C_N$, Theorem 5.4&0.537422&0.473903&0.471312&0.350651&0.303304\\
+\hline
+$C_N$, extrapolated&0.537422&0.473902&0.469305&0.350650&0.303288\\
+\hline
+\end{tabular}
+\end{center}
+
+Observe that the parity of $N$ plays no role in the above result. However, for $N$ even the closed polygons include degenerate ones, lying on a line, which are, up to phases, the pairs of rows of the matrices with $\pm1$ entries, having orthogonal rows. At $N=4$ these are the pairs of rows of the real Hadamard matrix, and the density of the walk is no longer bounded:
+
+\begin{theorem}
+At $N=4$ we have, with $k\to\infty$,
+$$I(k\mathbb I_2,k\mathbb I_2)\simeq\frac{9\pi}{256}\cdot4^{-8k}k^{-3}\log k,$$
+the logarithm coming from the degenerate $4$-gons.
+\end{theorem}
+
+\begin{proof}
+With notations from the proof of Theorem 5.3, conditionally on the moduli, the density at $0$ of $\widetilde{G}$ is $\frac{1}{2\pi}\int_0^\infty\prod_{j=1}^4J_0(l_jt)\,t\,dt$, with $l_j=a_{1j}a_{2j}$, and as in the proof of Theorem 5.4, we can restrict the attention to a small cube around the point where all the moduli are $1$, the complement having an exponentially small contribution. By using $J_0(t)=\sqrt{2/(\pi t)}\cos(t-\pi/4)+O(t^{-3/2})$ and the formula $\prod_{j=1}^4\cos x_j=2^{-4}\sum_\varepsilon\cos(\sum_j\varepsilon_jx_j)$, with the sum over the signs $\varepsilon\in\{\pm1\}^4$, the integrand is, for $t$ big, the function $\frac{1}{2\pi^2t}\prod_jl_j^{-1/2}\sum_P\cos(\varepsilon_Pt)$, with the sum over the 3 pairings $P=\{ij|rs\}$ and with $\varepsilon_P=l_i+l_j-l_r-l_s$, plus terms whose integrals are bounded, uniformly on the cube, the other frequencies being bounded away from $0$ there. Since $\int_1^\infty\cos(\varepsilon t)dt/t=-\log|\varepsilon|+O(1)$, the density is $-\frac{1}{4\pi^3}\prod_jl_j^{-1/2}\sum_P\log|\varepsilon_P|+O(1)$. Consider now the variable $Y=\sqrt{k}\varepsilon_P$. Its second moments are bounded. Also, conditionally on all the moduli except $a_{1i}$, the density of this modulus is at most $c\sqrt{k}$, and $Y$ varies with it at speed $\sqrt{k}a_{2i}$, so we have $P(|Y|<s)\leq Cs$ for $s<1$, uniformly in $k$. Thus $\log|Y|$ is bounded in $L^2$, so $E[-\log|\varepsilon_P|]=\frac{1}{2}\log k+O(1)$, and since $\prod_jl_j^{-1/2}=1+O(k^{-1/2})$ in $L^2$, we obtain $\widetilde{\rho}_k(0)=\frac{3}{8\pi^3}\log k+O(1)$. Thus we can conclude as in the proof of Theorem 5.3, the constant being $2^3\pi^4\cdot3!\cdot2!\cdot4^{-5}\cdot3/(8\pi^3)=9\pi/256$.
+\end{proof}
+
+The above formula is consistent with the known behavior $p_4(w)\simeq-\frac{3}{4\pi^3}\log|w|$ of the density of the 4-step walk near $0$, see \cite{bsw}. Numerically, laplace.py finds that $k^34^{8k}I(k\mathbb I_2,k\mathbb I_2)$ increases by $0.0843,0.0808,0.0789$ when $k$ goes from $80$ to $160,320,640$, and by $0.0778,0.0772,0.0769$ when $k$ goes from $640$ to $1280,2560,5120$, to be compared with the limiting value $\frac{9\pi}{256}\log2=0.0766$. Let us go back now to the general case, and discuss the behavior of the constants when $N\to\infty$. Here are the numbers $\pi Np_N(0)$, computed by laplace.py, the value at $N=4$ being infinite, and the parity of $N$ being visible:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.6,yscale=5]
+\draw[->] (2,0.4) -- (21,0.4) node[right] {$N$};
+\draw[->] (2,0.4) -- (2,1.12);
+\foreach \y in {0.6,0.8,1} \draw (1.85,\y) -- (2,\y) node[left] {\small$\y$};
+\foreach \x in {5,10,15,20} \draw (\x,0.39) -- (\x,0.4) node[below] {\small$\x$};
+\draw[magenta!40,dashed] (2,1) -- (21,1);
+\foreach \x/\y in {3/0.551,5/0.825,7/0.913,9/0.942,11/0.955,13/0.962,15/0.967,17/0.971,19/0.974} \fill[magenta] (\x,\y) circle (0.11 and 0.0132);
+\foreach \x/\y in {6/1.010,8/0.951,10/0.953,12/0.959,14/0.965,16/0.969,18/0.972,20/0.975} \draw[magenta,thick] (\x,\y) circle (0.11 and 0.0132);
+\end{tikzpicture}
+\end{center}
+
+In general, the central limit theorem applies to the Gram walk, and gives the following result, which is a continuous analogue of the counting of the $p\times N$ partial Hadamard matrices from \cite{dll}, see also \cite{cpl}, where the walk lives on a lattice:
+
+\begin{theorem}
+For any $p\geq2$ we have, with $N\to\infty$,
+$$\rho_{pN}(0)\simeq(\pi N)^{-p(p-1)/2},$$
+and so the constant in Theorem 5.3 satisfies $C_{pN}\simeq(2\pi)^{p(N-1)/2}N^{-p(2N-p)/2}\prod_{i=1}^p(N-i)!$.
+\end{theorem}
+
+\begin{proof}
+The steps $v=(e^{i(\theta_r-\theta_s)})_{r<s}$ of the walk are centered, and satisfy $E[v_{rs}\bar{v}_{r's'}]=\delta_{rr'}\delta_{ss'}$ and $E[v_{rs}v_{r's'}]=0$. Thus $W/\sqrt{N}$ converges in law to a standard complex Gaussian vector in $\mathbb C^{p(p-1)/2}$, whose density at $0$ is $\pi^{-p(p-1)/2}$. Since the characteristic function $\psi$ of the steps satisfies $|\psi(\xi)|<1$ for $\xi\neq0$, and $|\psi(\xi)|\leq c(1+|\xi|)^{-1/2}$, as shown in the proof of Theorem 5.3, the local limit theorem applies, and gives the result.
+\end{proof}
+
+As a conclusion, the exact asymptotics of the integrals $I(k\mathbb I_p,k\mathbb I_p)$ are governed, for $N$ big, by the density at $0$ of the Gram walk. This density has a geometric meaning: by the coarea formula, when $0$ is a regular value of the map $\theta\to W(\theta)$, with differential $D_\theta$, we have
+$$\rho_{pN}(0)=\frac{1}{(2\pi)^{pN}}\int_{W=0}\frac{d\sigma(\theta)}{\sqrt{\det(D_\theta D_\theta^t)}},$$
+which is a weighted volume of the manifold of the $p\times N$ partial complex Hadamard matrices. This is in agreement with Laplace's method on $V_p(\mathbb C^N)$: at $p=2$ the program hessian.py finds that the Hessian of $\sum_{ij}\log|u_{ij}|^2$ at the maximum points has eigenvalues $-4N$, with multiplicity $2N-4$, and $-4\lambda_1,-4\lambda_2$, where $\lambda_1,\lambda_2$ are the eigenvalues of $D_\varphi D_\varphi^t$, with $D_\varphi$ being the differential of $W$ with respect to the $N$ difference angles $\varphi_j=\theta_{1j}-\theta_{2j}$, so that $D_\theta D_\theta^t=2D_\varphi D_\varphi^t$. Observe that the regularity assumption can fail: at $p=2$ and $N$ even, the polygons lying on a line are critical points. In the orthogonal case the phases become signs, the walk lives on a lattice, the volumes become numbers of partial Hadamard matrices, and we recover in this way the counting constants from \cite{gco}. Summarizing, we have:
+
+\begin{theorem}
+For $p$ fixed and $N>2p(p-1)$, the integrals of $\prod_{ij}|u_{ij}|^{2k}$ over the first $p$ rows of $U_N$ behave as $C_{pN}N^{-pNk}k^{-p(N-1)/2}$, where $C_{pN}>0$ is, up to an explicit factor, and when $0$ is a regular value of the Gram map, the volume of the manifold of $p\times N$ partial complex Hadamard matrices, weighted by the Jacobian of this map. At $p=2$ this holds for $N=3$ and for $N\geq5$, and at $N=4$ a factor $\log k$ appears, coming from the real Hadamard matrix.
+\end{theorem}
+
+\begin{proof}
+This follows from Theorems 5.3, 5.4 and 5.5, and from the above discussion.
+\end{proof}
+
+\section{Hadamard manifolds}
+
+We discuss now the square case, $p=N$, where the integrals are over $U_N$ itself, namely $I_N(k)=I(k\mathbb I_N,k\mathbb I_N)=\int_{U_N}\prod_{ij}|u_{ij}|^{2k}du$. Here the random walk picture from Section 5 breaks down. Indeed, the Gram walk lives now in a space of real dimension $N(N-1)$, which is also the number of the phases, up to those of the columns, which do not change $W$, and its law is still absolutely continuous, the Gram map being a local diffeomorphism at the matrix having $e^{i\pi/3}$ on the diagonal, and $1$ outside. However, at a return to $0$ the phases of the rows act trivially too, so $0$ is a critical value of the Gram map. The density of the walk is not bounded near $0$, because the tube of radius $\varepsilon$ around the orbit of a return point under the phases of the rows has mass at least $c\varepsilon^{(N-1)^2}$, and is mapped into a ball of radius $C\varepsilon$, whose volume is of order $\varepsilon^{N(N-1)}$, and the geometry of the set of the returns, which are the complex Hadamard matrices, comes into play. Let us denote by $\mathcal H_N$ the set of $N\times N$ complex Hadamard matrices, that is, of matrices $H$ having entries on the unit circle $\mathbb T$, and pairwise orthogonal rows. As in Theorem 4.2, the maximum of $\prod_{ij}|u_{ij}|^2$ on $U_N$ is $N^{-N^2}$, and the maximum points are the matrices $H/\sqrt{N}$, with $H\in\mathcal H_N$.
+
+The set $\mathcal H_N$ is a real algebraic manifold, in general singular. The group $\mathbb T^N\times\mathbb T^N$ acts on it by $H\to D_1HD_2$, the orbits having dimension $2N-1$, and together with the permutations of the rows and columns, this gives the usual equivalence relation for the complex Hadamard matrices. We denote by $\delta_N$ the dimension of $\mathcal H_N$ minus $2N-1$, which is the dimension of the manifold of dephased complex Hadamard matrices, having $1$ on the first row and column. For instance $\delta_N=0$ at $N=2,3,5$, where all the complex Hadamard matrices are equivalent to the Fourier matrix $F_N$, and $\delta_4=1$, due to the following matrices, with $q\in\mathbb T$, which are the only ones at $N=4$, up to equivalence, see \cite{haa}:
+$$F_4^q=\begin{pmatrix}1&1&1&1\\ 1&q&-1&-q\\ 1&-1&1&-1\\ 1&-q&-1&q\end{pmatrix}.$$
+
+In general, the structure of $\mathcal H_N$ is not known, see \cite{tzy}. A useful tool for its study is the defect, introduced in \cite{tz2}, which is an upper bound for the local dimension:
+
+\begin{definition}
+The defect $d(H)$ of a matrix $H\in\mathcal H_N$ is the dimension of the real vector space
+$$\Big\{b\in M_N(\mathbb R)\Big|\sum_jH_{ij}\bar{H}_{lj}(b_{ij}-b_{lj})=0,\forall i,l\Big\},$$
+minus $2N-1$. We denote by $D_N$ the maximum of the defects of the matrices $H\in\mathcal H_N$.
+\end{definition}
+
+Here the above linear system is the first order condition for the matrix $(H_{ij}e^{itb_{ij}})$ to remain Hadamard, and the solutions $b_{ij}=\alpha_i+\beta_j$, which form a space of dimension $2N-1$, correspond to the action of $\mathbb T^N\times\mathbb T^N$. Thus $d(H)$ is the dimension of the enveloping tangent space of the dephased manifold at $H$, and in particular $\delta_N\leq D_N$. The link with our integrals comes from the following result, where $F(u)=\sum_{ij}\log|u_{ij}|^2$, so that the integrand of $I_N(k)$ is $e^{kF}$:
+
+\begin{proposition}
+At a maximum point $u=H/\sqrt{N}$, the Hessian of $F$ on $U_N$ is given by
+$$Hess(\xi,\xi)=-4\sum_{ij}a_{ij}^2,$$
+for any tangent vector written as $\xi_{ij}=u_{ij}(a_{ij}+ib_{ij})$, with $a,b\in M_N(\mathbb R)$. Thus the kernel of the Hessian is the space in Definition 6.1, and its rank is $(N-1)^2-d(H)$.
+\end{proposition}
+
+\begin{proof}
+Consider a curve $u(t)$ in $U_N$ with $u(0)=u$ and $u'(0)=\xi$, and set $\varepsilon_{ij}(t)=N|u_{ij}(t)|^2-1$. We have then $\varepsilon_{ij}(t)=2a_{ij}t+O(t^2)$, and $\sum_j\varepsilon_{ij}(t)=0$ for any $i$, so we obtain:
+$$F(u(t))=-N^2\log N+\sum_{ij}\log(1+\varepsilon_{ij}(t))=-N^2\log N-2t^2\sum_{ij}a_{ij}^2+O(t^3).$$
+
+This gives the formula of the Hessian. The kernel consists of the tangent vectors with $a=0$, and the vector $\xi=(iu_{ij}b_{ij})$ is tangent to $U_N$ when $\xi u^*$ is antihermitian, which is the linear system in Definition 6.1. Thus the kernel has dimension $2N-1+d(H)$, and since $\dim U_N=N^2$, the rank is $N^2-(2N-1)-d(H)=(N-1)^2-d(H)$, as claimed.
+\end{proof}
+
+In other words, the directions which are flat for the integrand, at order 2, are exactly those counted by the defect. When the defect equals the local dimension, the flat directions are those of $\mathcal H_N$ itself, and Laplace's method applies. In general the situation is more complicated, but the theory of the Laplace integrals with analytic phase gives:
+
+\begin{theorem}
+For any $N\geq2$ we have, with $k\to\infty$,
+$$I_N(k)\simeq C\,N^{-N^2k}\,k^{-\lambda_N}(\log k)^{m_N},$$
+for certain numbers $C>0$, $\lambda_N\in\mathbb Q$ and $m_N\in\mathbb N$.
+\end{theorem}
+
+\begin{proof}
+The function $f=-N^2\log N-F$ is positive, and is real analytic near its zero set, which consists of the matrices $H/\sqrt{N}$ with $H\in\mathcal H_N$. Away from this set the integrand of $N^{N^2k}I_N(k)=\int_{U_N}e^{-kf}$ is exponentially small, and near it, the resolution of singularities shows that the integral has an asymptotic expansion in terms of the functions $k^{-\lambda}(\log k)^m$, with $\lambda$ ranging over finitely many arithmetic progressions of positive rational numbers, and with $m<N^2$, see \cite{agv}. Since the integrand is positive, the leading term has a positive coefficient.
+\end{proof}
+
+In the language of singularity theory, $\lambda_N$ is the real log canonical threshold of the function $f$, and $m_N+1$ is its multiplicity, see \cite{lin,wtn}. This exponent is best understood via the following number, which in the case where $\mathcal H_N$ is smooth after dephasing, with all the defects being equal to $\delta_N$, is $\delta_N$ itself, by Laplace's method, and which in general is the dimension of $\mathcal H_N$, as seen by the integrals:
+
+\begin{definition}
+We set $d_N=(N-1)^2-2\lambda_N$, with $\lambda_N$ being the exponent in Theorem 6.3, and we call this number analytic dimension of $\mathcal H_N$.
+\end{definition}
+
+As a basic example, at $N=2$ we have $I_2(k)=((2k)!)^2/(4k+1)!$, by Theorem 5.4, so $\lambda_2=1/2$ and $d_2=0$. In general, we have the following estimates, with (2) being a consequence of the fact that the integrand, being bounded by its maximum, is flat at order 3 too, in the directions of the defect:
+
+\begin{theorem}
+The numbers $d_N$ satisfy the following inequalities:
+\begin{enumerate}
+\item $d_N\geq\delta_N$.
+
+\item $d_N\geq d(H)/2$, for any $H\in\mathcal H_N$.
+
+\item $d_N\leq D_N$.
+\end{enumerate}
+That is, we have $\max(\delta_N,D_N/2)\leq d_N\leq D_N$.
+\end{theorem}
+
+\begin{proof}
+We use the function $f\geq0$ from the proof of Theorem 6.3. This function is invariant under the action of $\mathbb T^N\times\mathbb T^N$, so we can work on slices which are transverse to the orbits, of dimension $(N-1)^2$, where the zero set of $f$ is the dephased manifold.
+
+(1) Near a smooth point of the dephased manifold, where its dimension is $\delta_N$, we have $f\leq c\,dist^2$, with $dist$ being the distance to this manifold, so $\int e^{-kf}\geq c'k^{-((N-1)^2-\delta_N)/2}$.
+
+(2) By Proposition 6.2 and by the Morse lemma with parameters, near a point $H/\sqrt{N}$ we can find coordinates $(y,z)\in\mathbb R^r\times\mathbb R^d$ on the slice, with $r=(N-1)^2-d$ and $d=d(H)$, such that $f=|y|^2+g(z)$, with $g\geq0$ vanishing at order 2 at the origin. Since $g$ is positive, its part of order 3 vanishes too, so $g(z)\leq c|z|^4$. Thus $\int e^{-kf}\geq c'k^{-r/2-d/4}$, so $\lambda_N\leq(N-1)^2/2-d/4$.
+
+(3) With the same coordinates we have $f\geq|y|^2$, so the contribution of a neighborhood of our point is at most $ck^{-r/2}\leq ck^{-((N-1)^2-D_N)/2}$, and we conclude by compactness.
+\end{proof}
+
+\section{Algebraic aspects}
+
+The analytic dimension $d_N$ from Definition 6.4 is what the integrals $I_N(k)$ see from the manifold $\mathcal H_N$. We discuss now its algebraic counterpart, constructed from the theory of the complex Hadamard matrices, and which depends on the arithmetic of $N$. The starting point is the observation that the estimates (1,2) in Theorem 6.5 are particular cases of more general estimates, involving 2 more invariants of the complex Hadamard matrices, as follows:
+
+\begin{definition}
+Associated to a matrix $H\in\mathcal H_N$ are the following numbers:
+\begin{enumerate}
+\item $\sigma(H)$ is the dimension at $H$ of the set of complex Hadamard matrices having the same defect as $H$, after dephasing.
+
+\item $m(H)\in\{2,3,\ldots,\infty\}$ is the biggest $m$ such that any matrix $b$ in the space from Definition 6.1 is the derivative at $t=0$ of a curve $b(t)$ in $M_N(\mathbb R)$, with $b(0)=0$, such that the matrix $K_t=(H_{ij}e^{ib_{ij}(t)})$ satisfies $K_tK_t^*=N+O(t^m)$.
+\end{enumerate}
+We call algebraic dimension of $\mathcal H_N$ the number
+$$a_N=\max_{H\in\mathcal H_N}\max\left(\frac{\sigma(H)+d(H)}{2},\,d(H)\left(1-\frac{1}{m(H)}\right)\right),$$
+where $d(H)$ is the defect.
+\end{definition}
+
+Here the fact that we have $m(H)\geq2$ comes from the curve $b(t)=tb$, the equations in Definition 6.1 being the first order conditions for the matrix $K_t$ to remain Hadamard. Thus $m(H)$ measures the order up to which the first order deformations of $H$ are unobstructed, in the spirit of the higher order defects from \cite{bsb}, see also \cite{nic,nwh}, and we have $m(H)=\infty$ for instance when $H$ is a smooth point of the dephased manifold, where the dimension equals the defect. As for $\sigma(H)$, this is at most the dimension of the dephased manifold at $H$, which is in turn at most $d(H)$. We have:
+
+\begin{theorem}
+For any $H\in\mathcal H_N$ we have the estimates
+$$d_N\geq\frac{\sigma(H)+d(H)}{2},\qquad d_N\geq d(H)\left(1-\frac{1}{m(H)}\right),$$
+and so the analytic and algebraic dimensions of $\mathcal H_N$ are related by
+$$\max(\delta_N,D_N/2)\leq a_N\leq d_N\leq D_N,$$
+with $\delta_N$ being the usual dimension, after dephasing, and $D_N$ being the maximal defect.
+\end{theorem}
+
+\begin{proof}
+We use the function $f\geq0$ from the proof of Theorem 6.3, and its normal form $f=|y|^2+g(z)$ from the proof of Theorem 6.5, with $(y,z)\in\mathbb R^r\times\mathbb R^d$, where $r=(N-1)^2-d$ and $d=d(H)$.
+
+(1) The set of dephased matrices having defect $d$ is semialgebraic, so arbitrarily close to $H$ it has smooth points, where its dimension is $\sigma=\sigma(H)$. Near such a point, in the above coordinates, this set becomes a submanifold $S\subset\mathbb R^d$ of dimension $\sigma$, on which $g$ vanishes. Moreover, at the points of $S$ the Hessian of $f$ has rank $r$, by Proposition 6.2, so the Hessian of $g$ vanishes there. Thus $g$ vanishes at order 2 along $S$, and being positive, at order 3 as well, so $g(z)\leq c\,dist(z,S)^4$. We obtain $\int e^{-kf}\geq c'k^{-r/2-(d-\sigma)/4}$, so $\lambda_N\leq r/2+(d-\sigma)/4$, which gives $d_N\geq(\sigma+d)/2$.
+
+(2) Let $m\leq m(H)$ be finite, let $b$ be as in Definition 6.1, with corresponding curve $b(t)$ and matrix $K_t$, and let $u_t$ be the unitary in the polar decomposition of $K_t$. We have then $N|(u_t)_{ij}|^2=1+O(t^m)$, with the sums on the rows being $N$, and so $f(u_t)=O(t^{2m})$. On the other hand, in the above coordinates, $u_t$ has $z$-coordinate $tz_b+O(t^2)$, with $z_b$ being the vector corresponding to $b$, via Proposition 6.2. Since $g\leq f$, the homogeneous part of lowest degree of $g$, when this degree is smaller than $2m$, must vanish at $z_b$, for any $b$, which is contradictory. Thus $g(z)\leq c|z|^{2m}$, which gives $\int e^{-kf}\geq c'k^{-r/2-d/(2m)}$, and so $d_N\geq d(1-1/m)$.
+
+(3) Finally, at a smooth point of the dephased manifold, where the dimension is $\delta_N$, the defect is constant nearby, on an open dense set, so $(\sigma+d)/2\geq\delta_N$ there, and since $m(H)\geq2$, we have $a_N\geq D_N/2$ as well. The estimate $d_N\leq D_N$ is from Theorem 6.5.
+\end{proof}
+
+Thus, we have 2 notions of dimension for the complex Hadamard manifold, besides the usual one: the analytic dimension $d_N$, which can be measured from the integrals, as we will see in Section 8, and the algebraic dimension $a_N$, which can be estimated by using known complex Hadamard matrices. Let us first recall that any finite abelian group $G$ has a Fourier matrix $F_G$, which is the matrix of its characters, and which for $G=\mathbb Z_N$ is the matrix $F_N$. Also, a symmetric conference matrix is a symmetric matrix $C$ having $0$ on the diagonal, $\pm1$ outside, and satisfying $C^2=N-1$. Such matrices can exist only when $N=2(4)$ and $N-1$ is a sum of 2 squares, and they exist when $N-1$ is a prime power, with $N=2(4)$, see \cite{pal}. Regarding the defect, we have:
+
+\begin{proposition}
+The defect of the complex Hadamard matrices is as follows:
+\begin{enumerate}
+\item For the Fourier matrix of a finite abelian group $G$, with $|G|=N$, we have $d(F_G)=\sum_{g\in G}N/ord(g)-2N+1$. In particular, $d(F_N)=\sum_{k=1}^N(k,N)-2N+1$, which vanishes precisely when $N$ is prime, and $d(F_G)=(N-1)(N-q)/q$ for $G=\mathbb Z_q^n$.
+
+\item For a real Hadamard matrix we have $d(H)=(N-1)(N-2)/2$.
+
+\item For $H=C+i$, with $C$ symmetric conference matrix, we have $d(H)=(N-2)^2/4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The formula in (1) is from \cite{bdf,tz2}, and the particular cases are clear, the sum of the greatest common divisors being at least $N+(N-1)$, with equality when $N$ is prime, and the group $\mathbb Z_q^n$ having $N-1$ elements of order $q$. As for (2), the inequality $\geq$ is from \cite{tz2}, and the equality is from \cite{szp}. Indeed, when $H$ is real the equations in Definition 6.1 are real, so there are $N(N-1)/2$ of them, for $N^2$ unknowns, and they are linearly independent, because a linear relation between them reads $\sum_{l\neq i}s_{il}H_l=0$ for any $i$, with $s$ antisymmetric, and the rows $H_l$ of $H$ are linearly independent. Thus the space of solutions has dimension $N(N+1)/2$, and so $d(H)=N(N+1)/2-(2N-1)=(N-1)(N-2)/2$.
+
+(3) The matrix $H=C+i$ is complex Hadamard, as observed in \cite{tur}, because $HH^*=(C+i)(C-i)=C^2+1=N$. With row indices $r\neq s$, the equations in Definition 6.1 read:
+$$\sum_jC_{rj}C_{sj}(b_{rj}-b_{sj})+iC_{rs}(b_{rr}+b_{ss}-b_{rs}-b_{sr})=0.$$
+
+The imaginary parts give $b_{rs}+b_{sr}=b_{rr}+b_{ss}$, so $b_{rs}=a_{rs}+(\beta_r+\beta_s)/2$, with $a$ antisymmetric and $\beta_r=b_{rr}$, the matrix $(\beta_r+\beta_s)/2$ being a solution of the system, of trivial type. As for the real parts, for $a$ antisymmetric these read $MC+CM=0$, where $M_{rs}=C_{rs}a_{rs}$, which is an arbitrary antisymmetric matrix. Now since $C$ is symmetric, with $C^2=N-1$ and with trace $0$, its eigenvalues are $\pm\sqrt{N-1}$, each with multiplicity $N/2$, and the antisymmetric matrices which anticommute with $C$ are those which map each eigenspace to the other one, and so form a space of dimension $N^2/4$. Thus the space of solutions has dimension $N+N^2/4$, and so $d(H)=N+N^2/4-(2N-1)=(N-2)^2/4$.
+\end{proof}
+
+The program defect.py computes the defect numerically, and checks (1) for the cyclic groups with $N\leq16$, and for some products. It also checks (2) for the Sylvester matrices at $N=4,8,16$, where (1) applies as well, and for the Paley matrix at $N=12$, and (3) for the Paley conference matrices at $N=6,10,14,18,30$, the values $16,36$ at $N=10,14$ being known from \cite{szp}. Observe that the real Hadamard matrices and the conference matrices have a very big defect, of order $N^2/2$ and $N^2/4$, while the manifolds $\mathcal H_N$ are believed to have a much smaller dimension. In the conference case, the situation is as follows:
+
+\begin{proposition}
+For $H=C+i$, with $C$ symmetric conference matrix, we have $m(H)\geq3$. That is, any first order deformation of $H$ extends to the second order.
+\end{proposition}
+
+\begin{proof}
+By the proof of Proposition 7.3, we can assume that $b=a$ is antisymmetric, with the matrix $M_{rs}=C_{rs}a_{rs}$ anticommuting with $C$. Consider the matrix $M_t=(C_{rs}e^{ita_{rs}})$, which is Hermitian. We have $M_t=C+itM-t^2P/2+O(t^3)$, with $P_{rs}=C_{rs}a_{rs}^2$, and so:
+$$(M_t+i)(M_t+i)^*=M_t^2+1=N+t^2E+O(t^3),\qquad E=-M^2-\frac{CP+PC}{2}.$$
+
+The matrix $E$ is real and symmetric, with $E_{rr}=\sum_sa_{rs}^2-\sum_sa_{rs}^2=0$, and it commutes with $C$, because $M$ anticommutes with $C$, and $C^2$ is a scalar. Consider now the curve $b(t)=ta+t^2s$, with $s_{rs}=-C_{rs}E_{rs}/2$, which is symmetric, with $0$ on the diagonal. The corresponding matrix is $K_t=M_t+it^2S+i+O(t^3)$, with $S=-E/2$, and we obtain:
+$$K_tK_t^*=N+t^2(E+2S+i[S,C])+O(t^3)=N+O(t^3).$$
+
+Thus we have $m(H)\geq3$, as claimed.
+\end{proof}
+
+More generally, $M+i$ is a complex Hadamard matrix whenever $M$ is a Hermitian matrix having $0$ on the diagonal, entries of modulus $1$ outside, and satisfying $M^2=N-1$. Such matrices correspond to the equiangular tight frames of $N$ vectors in $\mathbb C^{N/2}$, see \cite{hpa,she}, and the above proofs show that the first order deformations of $C+i$ all come from the first order deformations of $C$ inside this class of matrices. As for the Fourier matrices $F_N$, it was shown in \cite{bsb,nw2} that the second order conditions for their deformations follow from the first order ones, so we have $m(F_N)\geq3$ too, and this is not the case for the Fourier matrices of the arbitrary finite abelian groups. By Theorem 7.2, we obtain:
+
+\begin{theorem}
+The algebraic dimension $a_N$, and so the analytic dimension $d_N$ too, satisfy:
+\begin{enumerate}
+\item $a_N\geq\frac{2}{3}\left(\sum_{k=1}^N(k,N)-2N+1\right)$, which is positive when $N$ is not prime.
+
+\item $a_N\geq(N-1)(N-q)/(2q)$, when $N=q^n$ with $q$ prime.
+
+\item $a_N\geq(N-1)(N-2)/4$, when a real Hadamard matrix of order $N$ exists.
+
+\item $a_N\geq(N-2)^2/6$, when a symmetric conference matrix of order $N$ exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This follows from Theorem 7.2, by using the inequality $a_N\geq d(H)(1-1/m(H))$, with the defects from Proposition 7.3, and with $m(H)\geq2$ for (2,3), and $m(H)\geq3$ for (1,4), coming from \cite{bsb,nw2}, and from Proposition 7.4.
+\end{proof}
+
+Thus the algebraic dimension follows the arithmetic of $N$. It can vanish only when $N$ is prime, it is at least of order $N$ for the composite numbers, of order $N^{3/2}$ for the squares of primes, and it grows quadratically along the powers of a fixed prime. Along the orders of the real Hadamard matrices, which are multiples of $4$, our lower bound has leading term $N^2/4$, and along the orders of the conference matrices, which are of the form $N=2(4)$, it has leading term $N^2/6$, the equality of these leading terms with those of $d_N$ being conjectural. Here are the lower bounds for $a_N$ coming from Theorem 7.5, and from the known matrices at $N=6,7,13,15$, discussed below, the magenta bars coming from the real Hadamard matrices, the blue ones from the conference matrices, and the black marks at $N=2,3,5,11$ standing for the value $0$:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.7,yscale=0.065]
+\draw[->] (1.2,0) -- (17.2,0) node[right] {$N$};
+\draw[->] (1.2,0) -- (1.2,58);
+\foreach \y in {10,20,30,40,50} \draw (1.05,\y) -- (1.2,\y) node[left] {\small$\y$};
+\foreach \x in {2,...,16} \node[below] at (\x,0) {\small$\x$};
+\foreach \x in {2,3,5,11} \fill (\x-0.3,0) rectangle (\x+0.3,0.8);
+\foreach \x/\y in {6/4,7/2,9/8,13/4,15/12.8} \fill[brown!75] (\x-0.3,0) rectangle (\x+0.3,\y);
+\foreach \x/\y in {10/10.67,14/24} \fill[blue!75] (\x-0.3,0) rectangle (\x+0.3,\y);
+\foreach \x/\y in {4/1.5,8/10.5,12/27.5,16/52.5} \fill[magenta!75] (\x-0.3,0) rectangle (\x+0.3,\y);
+\end{tikzpicture}
+\end{center}
+
+Let us discuss now the second order analysis at the real Hadamard matrices, where the deformations are obstructed. We have here the following result:
+
+\begin{proposition}
+Let $H$ be a real Hadamard matrix, let $b$ be as in Definition 6.1, and let $u_t$ be the unitary in the polar decomposition of $K_t=(H_{ij}e^{itb_{ij}})$. We have then
+$$f(u_t)=t^4g_4(b)+O(t^6),\qquad g_4(b)=\frac{1}{4N}\sum_{i<l}\Big(\sum_jH_{ij}H_{lj}(b_{ij}-b_{lj})^2\Big)^2,$$
+and $g_4$ is the part of order $4$ of the function $g$ from the proof of Theorem 7.2. In particular $g_4(b)=0$ precisely when the deformation $K_t$ is Hadamard up to the second order.
+\end{proposition}
+
+\begin{proof}
+Since $H$ is real, and since the first order terms vanish, by our assumption on $b$, we have $K_tK_t^*=N(1+t^2E)+O(t^3)$, with $E$ being the real symmetric matrix given by $E_{il}=-\frac{1}{2N}\sum_jH_{ij}H_{lj}(b_{ij}-b_{lj})^2$, and with the term of order 3 being purely imaginary. Thus $\sqrt{N}u_t=K_t-t^2EK_t/2+O(t^3)$, and by taking the squares of the moduli, the terms of order 3 disappear, and we obtain $N|(u_t)_{ij}|^2=1-t^2H_{ij}(EH)_{ij}+O(t^4)$. As in the proof of Proposition 6.2, this gives
+$$f(u_t)=\frac{t^4}{2}\sum_{ij}(EH)_{ij}^2+O(t^6)=\frac{Nt^4}{2}\sum_{il}E_{il}^2+O(t^6),$$
+which is the formula in the statement. Regarding now the second assertion, a unitary matrix which is close to $u_t$, at order 2, comes from a matrix of the form $(H_{ij}(1+t^2a_{ij})e^{i(tb_{ij}+t^2c_{ij})})$, with $a,c\in M_N(\mathbb R)$. Here the phases $c_{ij}$ add an imaginary term to the above matrix $E$, which does not contribute at order 4, and the moduli add the term $A_{il}=\frac{1}{N}\sum_jH_{ij}H_{lj}(a_{ij}+a_{lj})$, so $N|u_{ij}|^2-1$ becomes $t^2(2a_{ij}-H_{ij}((E+A)H)_{ij})$. Now if we decompose $a_{ij}=a'_{ij}+H_{ij}(SH)_{ij}$, with $S$ symmetric and with $a'$ orthogonal to all the matrices of this form, which amounts to $A=2S$, the quantity becomes $t^2(2a'_{ij}-H_{ij}(EH)_{ij})$, with the 2 terms being orthogonal. Thus the minimum is attained at $a'=0$, and we are done.
+\end{proof}
+
+The program quartic.py checks this formula at $N=4$, against the numerical computation of the function $g$ performed by germ.py, by minimizing over the nondegenerate directions, the agreement being up to $10^{-5}$. It also checks Proposition 7.4, at $N=6,10,14,18$, and more generally, it tests numerically whether the first order deformations of a given matrix extend to the second order. This is the case for the matrices $F_N$ with $N\leq16$, in agreement with \cite{bsb,nw2}, but not for the real Hadamard matrices of order $4,8,12$, nor for $F_2\otimes F_4$, $F_3\otimes F_3$ and $F_2\otimes F_2\otimes F_3$. In general, the zeros of $g_4$ form a cone, consisting of the first order deformations which extend to the second order, and the sharpness of Theorem 7.5 (3), which is conjectural for $N\geq8$, amounts to saying that this cone is small. More precisely, when $\int e^{-g_4}$ converges on the space of deformations, which has dimension $d=(N-1)(N-2)/2$, the homogeneity gives $\int e^{-kg_4}=ck^{-d/4}$, and the contribution of the neighborhood of $H$ to our integrals should be of order $k^{-r/2-d/4}$, precisely as in the lower bound. By sampling the measure $e^{-g_4}$ by the Metropolis algorithm, for the Sylvester matrices at $N=4,8,16$ and for the Paley matrix at $N=12$, quartic.py finds chains which stay bounded, with lighter tails at $N=8,12,16$ than at $N=4$, where the convergence is elementary, see below. This happens despite the fact that the cone is far from being trivial: at $N=8$ it contains points where the Jacobian of the 28 quadratic equations has corank ranging from $3$ to $15$, as most of the defects found below at $N=8$.
+
+Let us discuss now the small values of $N$. At $N=2,3,5$ the complex Hadamard matrices are all equivalent to $F_N$, whose defect is $0$, so $a_N=d_N=0$ by Theorem 7.2, and Laplace's method gives $\lambda_N=(N-1)^2/2$ and $m_N=0$. At $N=4$ the complex Hadamard matrices are the matrices $F_4^q$ from Section 6, up to equivalence, and their defect is $1$, except for the real matrices, $q=\pm1$, where it is $3$, see \cite{bek,tz2}, as checked by defect.py. Thus we have $\sigma=d=1$ at the generic matrices, and $\sigma=0$, $d=3$, $m=2$ at the real ones, so $a_4=3/2$, and Theorem 7.2 gives $3/2\leq d_4\leq3$, that is, $3\leq\lambda_4\leq15/4$. In particular the real matrix dominates the circle of matrices passing through it, which alone would give $\lambda_4=4$. In order to compute $d_4$, consider the real matrix $K=F_2\otimes F_2$, written in dephased form, with $K_{ij}=-1$ precisely when $i\neq j$ and $i,j\geq2$. Through $K$ pass 3 curves of dephased complex Hadamard matrices, obtained by multiplying by $e^{it}$ the 4 entries of $K$ lying on the rows and columns $\{2,4\}$, $\{2,3\}$ and $\{3,4\}$, the first one being the family $F_4^q$, and the other ones being obtained from it by permuting the indices $2,3,4$. Let $b_1,b_2,b_3\in M_4(0,1)$ be the corresponding first order deformations, which span the space from Definition 6.1, modulo the trivial solutions. For $b=xb_1+yb_2+zb_3$, the formula in Proposition 7.6 gives, by a direct computation, done as well by quartic.py, in exact arithmetic:
+$$g_4(b)=\frac{x^2y^2+y^2z^2+z^2x^2}{2}.$$
+
+The vectors $b_i$ being orthogonal, of norm $1/2$, with respect to the metric of $U_4$, modulo the trivial solutions, in orthonormal coordinates this reads $g_4(z)=8(z_1^2z_2^2+z_2^2z_3^2+z_3^2z_1^2)$, in agreement with the numerical computation of the function $g$ performed by germ.py. Thus $g_4$ vanishes precisely on the 3 coordinate axes, which are the tangent lines to our 3 curves:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[magenta,thick] (-1.3,0) -- (1.3,0);
+\draw[magenta,thick] (0,-1) -- (0,1);
+\draw[magenta,thick] (-0.75,-0.55) -- (0.75,0.55);
+\fill[magenta] (0,0) circle (1.5pt);
+\node[right] at (1.3,0) {\small$z_1$};
+\node[above] at (0,1) {\small$z_3$};
+\node[right] at (0.75,0.6) {\small$z_2$};
+\node[below right] at (0.05,-0.05) {\small$F_2\otimes F_2$};
+\end{tikzpicture}
+\end{center}
+
+This is enough for computing the asymptotics of our integrals at $N=4$, by an elementary argument, in the spirit of the Newton polyhedron methods from \cite{agv,vas}:
+
+\begin{theorem}
+At $N=4$ the analytic and algebraic dimensions coincide, $a_4=d_4=3/2$, and there is no logarithm. That is, we have $I_4(k)\simeq C\cdot4^{-16k}k^{-15/4}$, with $k\to\infty$.
+\end{theorem}
+
+\begin{proof}
+We already know that $\lambda_4\leq15/4$, the integral of $e^{-kf}$ being at least $c'k^{-15/4}$, by the proof of Theorem 7.2, and by Theorem 6.3, it is enough to show that this integral is at most $ck^{-15/4}$. Near a matrix $F_4^q$ with $q\neq\pm1$, whose defect is $1$, the contribution is at most $ck^{-4}$, as explained in the proof of Theorem 6.5 (3). Since any $4\times4$ complex Hadamard matrix is equivalent to some $F_4^q$, see \cite{haa}, and since the equivalences preserve $f$, by compactness we are left with the neighborhood of $K$. Here we have $f=|y|^2+g(z)$, with $y\in\mathbb R^6$ and $z\in\mathbb R^3$, and we must prove that the integral of $e^{-kg}$ over a small ball is at most $ck^{-3/4}$. Since our 3 curves are analytic, with linearly independent tangent vectors at $K$, we can choose the coordinates $z=(x_1,x_2,x_3)$ such that these curves are the coordinate axes, with the part of order 4 of $g$ being as above. Now $g\geq0$ vanishes on the 3 axes, so it vanishes at order 2 along them, and so any monomial $x_1^{\alpha_1}x_2^{\alpha_2}x_3^{\alpha_3}$ appearing in $g$ satisfies $\alpha_i+\alpha_j\geq2$ for any $i\neq j$. If such a monomial has degree $n\geq5$, then either 2 of its exponents are at least $2$, or its exponents are $n-2,1,1$, up to a permutation, and in both cases its absolute value is at most $|z|^{n-4}(x_1^2x_2^2+x_2^2x_3^2+x_3^2x_1^2)$, the second case coming from $2|x_1^2x_2x_3|\leq x_1^2x_2^2+x_1^2x_3^2$. By summing over the monomials we obtain $|g-g_4|\leq c|z|g_4$, so $g\geq g_4/2$ near $0$, and so
+$$\int_{|z|\leq r}e^{-kg}\leq\int_{\mathbb R^3}e^{-kg_4/2}=k^{-3/4}\int_{\mathbb R^3}e^{-g_4/2},$$
+with the last integral being finite, because near the axis $x_1$ the integral of $e^{-g_4/2}$ over $x_2,x_3$ is of order $x_1^{-2}$, which is integrable at infinity. Thus $\lambda_4\geq3+3/4$, and we are done.
+\end{proof}
+
+At $N=6$ the complex Hadamard matrices were recently classified in \cite{cwt}, the result being that $\mathcal H_6$ consists, up to equivalence, of a generic family depending on 4 parameters, whose existence was known from \cite{bzh,szo}, of the 3-parameter family from \cite{kar}, and of an isolated matrix, due to Tao \cite{tao}. Thus $\delta_6=4$, and so $a_6\geq4$, the conference matrix, which gives $8/3$, being not dominant here. The defect is $4$ for the Fourier matrix $F_6$ and its affine family, and for the conference matrix, and is $0$ for the Tao matrix, see \cite{tz2}. The program scan.py produces complex Hadamard matrices numerically, by minimizing $\sum_{i<l}|\langle H_i,H_l\rangle|^2$ over the dephased matrices with entries on the unit circle, from random starting points, and computes their defect. At $N=6$, out of 4000 matrices found, 3332 have defect $4$, and 668 have defect $0$, all these latter matrices having cubic roots of unity as entries, as the Tao matrix. This supports the equalities $a_6=d_6=4$, that is, $I_6(k)\simeq C\cdot6^{-36k}k^{-21/2}$, which would follow from $D_6=4$, by Theorem 7.2. We do not know if $D_6=4$ holds, the problem being that of computing the defect at the singular points of the above families.
+
+For bigger $N$ the situation is unclear. Here are the defects found by scan.py, among a few thousand matrices for each $N$, with the remark that at $N=4$ about a quarter of the searches converge to the real matrix, and that at $N=8$ the maximum is attained by the real matrix:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$N$&4&5&6&7&8&9\\
+\hline
+defects found&$1,3$&$0$&$0,4$&$0,2,3$&$0,3,5,\ldots,13,15,21$&$0,2,4,6,8,10$\\
+\hline
+\end{tabular}
+\end{center}
+
+At $N=7$ there is a 1-parameter family $H(a)$, with $a\in\mathbb T$, due to Petrescu \cite{pet}, and the program seven.py computes its defect, in exact arithmetic: this is $2$, except for the 6 matrices with $a^6=1$, where it is $3$, in agreement with the above data. Moreover, seven.py finds that at these 6 matrices any first order deformation extends to the second order, so $m\geq3$ there, and Theorem 7.2 gives $a_7\geq3(1-1/3)=2$, which improves the bound $(1+2)/2=3/2$ coming from the generic matrices of the family, where $\sigma\geq1$ and $d=2$. At $N=9$ the defects found are far below that of the matrix $F_3\otimes F_3$, which is $16$, this matrix being not found by the random search. At $N=13$ there is a 4-parameter family, see \cite{szt}, so $a_{13}\geq\delta_{13}\geq4$. At $N=15$ the bound $32/3$ coming from Theorem 7.5 (1) can be improved, in 2 ways. First, the Dita deformations of $F_3\otimes F_5$, which form a torus of dimension $8$, after dephasing, all have defect $16$, as shown in \cite{dmw}, and as checked by defect.py, so $\sigma(F_{15})\geq8$, and Theorem 7.2 gives $a_{15}\geq(8+16)/2=12$. Second, it follows from the results in \cite{hni} that the first order deformations of $F_{15}$ extend up to the order $4$, so $m(F_{15})\geq5$, and we obtain $a_{15}\geq16(1-1/5)=64/5$. The program orders.py tests numerically up to which order a random first order deformation extends, and finds $m=5$ at $F_{15}$, $m=4$ at $F_{12}$, $m\geq6$ at $F_6,F_9,F_{10},F_{14}$, then $m=3$ at the conference matrices of order $10,14$ and at the Petrescu matrix with $a=1$, and $m=2$ at the real Hadamard matrices of order $4,8,12$. As a conclusion, the numbers $a_N$ are not monotonic, and reflect the complexity of the complex Hadamard matrices of order $N$. The main question is of course whether we have $a_N=d_N$, for any $N$, that is, whether the power of $k$ in the asymptotics of $I_N(k)$ is determined by the defects, by the dimensions of the families of matrices having constant defect, and by the orders of the first order deformations. We do not know, beyond $N\leq5$, and we will be back to this in Section 8, with numerical evidence. Observe that the invariants $\sigma(H)$ and $m(H)$ could be combined, by using the orders of the deformations which are transverse to the families having constant defect. Summarizing, we have:
+
+\begin{theorem}
+The algebraic and analytic dimensions $a_N\leq d_N$ are as follows, for small $N$:
+\begin{enumerate}
+\item $a_N=d_N=0$ at $N=2,3,5$.
+
+\item $a_4=d_4=3/2$.
+
+\item $a_6\geq4$, with $a_6=d_6=4$ when $D_6=4$.
+
+\item $a_7\geq2$, $a_8\geq21/2$, $a_9\geq8$, $a_{10}\geq32/3$, $a_{12}\geq55/2$, $a_{13}\geq4$, $a_{14}\geq24$, $a_{15}\geq64/5$, $a_{16}\geq105/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This follows from the above discussion, and from Theorem 7.7, with (4) coming from the Petrescu matrices at $N=7$, from the family at $N=13$, from the above discussion at $N=15$, and from Theorem 7.5, applied to the matrices $F_2\otimes F_2\otimes F_2$ and $F_3\otimes F_3$, to the conference matrices at $N=10,14$, to the Paley matrix at $N=12$, and to the matrix $F_2^{\otimes4}$.
+\end{proof}
+
+\section{Thermodynamic aspects}
+
+The algebraic dimension $a_N$ from Section 7 is a lower bound for the analytic dimension $d_N$, coming from the theory of the complex Hadamard matrices. We discuss now what the integrals themselves have to say about $d_N$. The point is that $I_N(k)$ makes sense for any real number $k>0$, and that its logarithmic derivative is an expectation, which can be measured by sampling. Consider indeed the function from the proof of Theorem 6.3, namely
+$$f(u)=-\sum_{ij}\log(N|u_{ij}|^2),$$
+which is positive, and vanishes precisely at the matrices $H/\sqrt{N}$ with $H\in\mathcal H_N$. We have then $N^{N^2k}I_N(k)=\int_{U_N}e^{-kf}du$. In the language of statistical mechanics, $f$ is an energy, whose ground states are the rescaled complex Hadamard matrices, $k$ is the inverse temperature, and $N^{N^2k}I_N(k)$ is the partition function. We are led in this way to:
+
+\begin{definition}
+The Gibbs measure on $U_N$ at inverse temperature $k>0$ is the probability measure
+$$d\mu_k(u)=\frac{1}{I_N(k)}\prod_{ij}|u_{ij}|^{2k}\,du,$$
+whose density with respect to the Haar measure is proportional to $e^{-kf}$. We denote by $E_k$ and $Var_k$ the expectation and the variance with respect to this measure.
+\end{definition}
+
+Observe that with $k\to0$ we obtain the Haar measure, and that with $k\to\infty$ the measure $\mu_k$ concentrates on the rescaled complex Hadamard matrices. In between, we have:
+
+\begin{proposition}
+The function $J_N(k)=N^{N^2k}I_N(k)$ satisfies, for any $k>0$,
+$$\frac{d}{dk}\log J_N(k)=-E_k[f],\qquad\frac{d^2}{dk^2}\log J_N(k)=Var_k(f),$$
+and so $\log J_N$ is decreasing and convex, and the mean energy $E_k[f]$ decreases with $k$.
+\end{proposition}
+
+\begin{proof}
+We have $J_N(k)=\int_{U_N}e^{-kf}du$, and we can differentiate under the integral sign, the functions $f^se^{-kf}$ being integrable, because $|u_{ij}|^2$ follows the law with density $(N-1)(1-x)^{N-2}$ on $[0,1]$, with respect to which the powers of $\log x$ are integrable, and by the H\"older inequality. Thus $J_N'=-\int fe^{-kf}$ and $J_N''=\int f^2e^{-kf}$, and this gives the formulae in the statement, and their consequences.
+\end{proof}
+
+Assume now that the estimate in Theorem 6.3 can be differentiated. We obtain then $E_k[f]\simeq\lambda_N/k$, which reads $E=\lambda_NT$, with $T=1/k$ being the temperature. Thus $\lambda_N$ is the heat capacity of our system at zero temperature. This is in tune with the equipartition of the energy: near a ground state we have $f=|y|^2+g(z)$, as in the proof of Theorem 6.5, and each of the $(N-1)^2-d(H)$ directions $y$, where the energy is quadratic, contributes with $1/2$ to the heat capacity, while the directions along the manifold $\mathcal H_N$ contribute with $0$, and those where the energy is of order $2m$, with $1/(2m)$, in agreement with Theorem 7.2. The number $d_N$ measures the deficit with respect to the full equipartition, which would be $\lambda_N=(N-1)^2/2$. Here is the precise statement:
+
+\begin{proposition}
+With $k\to\infty$ we have the estimate
+$$kE_k[f]=\lambda_N-\frac{m_N}{\log k}+O\left(\frac{1}{\log^2k}\right),$$
+and so $d_N=(N-1)^2-2\lim_{k\to\infty}kE_k[f]$. Also, we have $k^2Var_k(f)\to\lambda_N$.
+\end{proposition}
+
+\begin{proof}
+As explained in the proof of Theorem 6.3, the function $J_N(k)$ has an asymptotic expansion in terms of the functions $k^{-\lambda}(\log k)^m$, coming from \cite{agv}. The same holds for $-J_N'(k)=\int fe^{-kf}$, the amplitude $f$ being analytic near the zero set, where the integral localizes. Now since the expansions of this type can be integrated term by term, and $J_N(k)=\int_k^\infty(-J_N')$, the expansion of $J_N'$ is the termwise derivative of that of $J_N$. With $L=\log k$ we have $J_N(k)=k^{-\lambda_N}P(L)+O(k^{-\lambda'})$, with $P$ being a polynomial of degree $m_N$ and $\lambda'>\lambda_N$, so $-kJ_N'(k)=k^{-\lambda_N}(\lambda_NP(L)-P'(L))+O(k^{-\lambda'})$, and by dividing, $kE_k[f]=\lambda_N-P'(L)/P(L)+\ldots$, which gives the result. The estimate for the variance, which is the heat capacity $dE_k[f]/dT$ at $T=1/k$, is similar, by differentiating once more.
+\end{proof}
+
+As a first illustration, at $N=2$ we have $J_2(k)=16^k\Gamma(2k+1)^2/\Gamma(4k+2)$, and the Stirling formula gives $kE_k[f]=1/2+O(1/k)$, as it should. Observe also that the logarithms are felt very slowly: for the first 2 rows of $U_4$, the analogue of the above quantity is $3-1/\log k$, by Theorem 5.5, and so is still at distance $0.07$ from its limit at $k=10^6$.
+
+The quantity $kE_k[f]$ can be measured by the Metropolis algorithm. The program heat.c samples the measure $\mu_k$ on $U_N$, the moves being random rotations of pairs of rows or of columns, and computes the average of $kf$, with error bars obtained from batch means. The program heat.py runs it in 2 ways: with the chain started at a given complex Hadamard matrix, and $k=10^3,\ldots,10^6$, which gives a local measurement, around that matrix, and with the chain started at a Haar random unitary matrix, which is slowly cooled, $k=10,30,100,\ldots,10^5$. The program residuals.py collects the results. The program heat.py also says where the chains end, by computing the distance from the phases of the final state, after dephasing, to the roots of unity of order $2,3,4$, and the defect of the nearest complex Hadamard matrix. Here are the results. For each $N$ the colored bar is the lower bound for $a_N$ from Section 7, and the grey bar next to it is the measured value of $d_N$, namely the average over the chains which find the dominant region. At the scale of the chart the 2 bars look identical, and each lens is a zoom on their tops, by a factor $7$, where they are seen to differ. Inside the lenses each mark is a chain, placed at its value of $(N-1)^2-2kE_k[f]$, averaged over $k\geq10^4$, with the vertical bars being 2 nominal standard errors, computed as if the successive temperatures were independent, and with the dotted lines being at distance $1$ from the bound:
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (0.45,0) -- (15.05,0) node[right] {$N$};
+\draw[->] (0.45,0) -- (0.45,3.65);
+\foreach \y in {10,20,30,40,50} \draw (0.35,\y*0.062) -- (0.45,\y*0.062) node[left] {\small$\y$};
+\foreach \x in {2,...,18} \node[below] at (\x*0.86-0.86,0) {\small$\x$};
+\foreach \x in {2,3,5,11,17} \fill (\x*0.86-0.86-0.22,0) rectangle (\x*0.86-0.86+0.22,0.05);
+\fill[magenta!75] (2.36,0) rectangle (2.56,0.093);
+\fill[gray!70] (2.60,0) rectangle (2.80,0.098);
+\fill[brown!75] (4.08,0) rectangle (4.28,0.248);
+\fill[gray!70] (4.32,0) rectangle (4.52,0.249);
+\fill[brown!75] (4.94,0) rectangle (5.14,0.124);
+\fill[gray!70] (5.18,0) rectangle (5.38,0.111);
+\fill[magenta!75] (5.80,0) rectangle (6.00,0.651);
+\fill[gray!70] (6.04,0) rectangle (6.24,0.653);
+\fill[brown!75] (6.66,0) rectangle (6.86,0.496);
+\fill[gray!70] (6.90,0) rectangle (7.10,0.494);
+\fill[blue!75] (7.52,0) rectangle (7.72,0.661);
+\fill[gray!70] (7.76,0) rectangle (7.96,0.638);
+\fill[magenta!75] (9.24,0) rectangle (9.44,1.705);
+\fill[gray!70] (9.48,0) rectangle (9.68,1.702);
+\fill[brown!75] (10.10,0) rectangle (10.30,0.248);
+\fill[blue!75] (10.96,0) rectangle (11.16,1.488);
+\fill[gray!70] (11.20,0) rectangle (11.40,1.463);
+\fill[brown!75] (11.82,0) rectangle (12.02,0.794);
+\fill[magenta!75] (12.68,0) rectangle (12.88,3.255);
+\fill[gray!70] (12.92,0) rectangle (13.12,3.218);
+\fill[blue!75] (14.40,0) rectangle (14.60,2.645);
+\fill[gray!70] (14.64,0) rectangle (14.84,2.711);
+\draw[thin] (1.22,4.36) -- (2.52,0.28); \draw[thick] (2.58,0.093) circle (0.2);
+\begin{scope}
+\clip (1.00,5.05) circle (0.72);
+\fill[magenta!75] (0.28,4.33) rectangle (0.97,4.95);
+\fill[gray!45] (1.03,4.33) rectangle (1.72,4.98);
+\draw[densely dotted] (0.28,4.52) -- (1.72,4.52);
+\draw[densely dotted] (0.28,5.38) -- (1.72,5.38);
+\draw (1.15,4.99) -- (1.15,5.05);
+\fill (1.153,5.02) circle (0.045);
+\draw (1.28,4.95) -- (1.28,5.00);
+\fill (1.278,4.98) circle (0.045);
+\draw (1.40,4.95) -- (1.40,4.99);
+\fill (1.403,4.97) circle (0.045);
+\draw (1.53,4.94) -- (1.53,4.99);
+\draw[fill=white] (1.528,4.96) circle (0.045);
+\end{scope}
+\draw[magenta,thick] (1.00,5.05) circle (0.72);
+\node at (1.00,5.99) {\small$4$};
+\draw[thin] (2.69,4.38) -- (4.23,0.43); \draw[thick] (4.30,0.248) circle (0.2);
+\begin{scope}
+\clip (2.43,5.05) circle (0.72);
+\fill[brown!75] (1.71,4.33) rectangle (2.40,4.95);
+\fill[gray!45] (2.46,4.33) rectangle (3.15,4.96);
+\draw[densely dotted] (1.71,4.52) -- (3.15,4.52);
+\draw[densely dotted] (1.71,5.38) -- (3.15,5.38);
+\draw (2.58,4.94) -- (2.58,5.00);
+\fill (2.582,4.97) circle (0.045);
+\draw (2.71,4.93) -- (2.71,4.98);
+\fill (2.707,4.95) circle (0.045);
+\draw (2.83,4.96) -- (2.83,5.02);
+\fill (2.832,4.99) circle (0.045);
+\draw (2.96,4.90) -- (2.96,4.95);
+\draw[fill=white] (2.957,4.92) circle (0.045);
+\end{scope}
+\draw[brown,thick] (2.43,5.05) circle (0.72);
+\node at (2.43,5.99) {\small$6$};
+\draw[thin] (4.04,4.35) -- (5.11,0.32); \draw[thick] (5.16,0.124) circle (0.2);
+\begin{scope}
+\clip (3.86,5.05) circle (0.72);
+\fill[brown!75] (3.14,4.33) rectangle (3.83,4.95);
+\fill[gray!45] (3.89,4.33) rectangle (4.58,4.86);
+\draw[densely dotted] (3.14,4.52) -- (4.58,4.52);
+\draw[densely dotted] (3.14,5.38) -- (4.58,5.38);
+\draw (4.01,4.74) -- (4.01,4.83);
+\fill (4.013,4.78) circle (0.045);
+\draw (4.14,4.72) -- (4.14,4.81);
+\fill (4.138,4.77) circle (0.045);
+\draw (4.26,4.90) -- (4.26,4.98);
+\fill (4.263,4.94) circle (0.045);
+\draw (4.39,4.92) -- (4.39,5.00);
+\fill (4.388,4.96) circle (0.045);
+\end{scope}
+\draw[brown,thick] (3.86,5.05) circle (0.72);
+\node at (3.86,5.99) {\small$7$};
+\draw[thin] (5.41,4.34) -- (5.99,0.85); \draw[thick] (6.02,0.651) circle (0.2);
+\begin{scope}
+\clip (5.29,5.05) circle (0.72);
+\fill[magenta!75] (4.57,4.33) rectangle (5.26,4.95);
+\fill[gray!45] (5.32,4.33) rectangle (6.01,4.97);
+\draw[densely dotted] (4.57,4.52) -- (6.01,4.52);
+\draw[densely dotted] (4.57,5.38) -- (6.01,5.38);
+\draw (5.44,4.88) -- (5.44,5.02);
+\fill (5.442,4.95) circle (0.045);
+\draw (5.57,4.92) -- (5.57,5.06);
+\fill (5.567,4.99) circle (0.045);
+\draw (5.69,4.92) -- (5.69,5.08);
+\fill (5.692,5.00) circle (0.045);
+\draw (5.82,4.84) -- (5.82,4.99);
+\draw[fill=white] (5.817,4.92) circle (0.045);
+\end{scope}
+\draw[magenta,thick] (5.29,5.05) circle (0.72);
+\node at (5.29,5.99) {\small$8$};
+\draw[thin] (6.75,4.33) -- (6.87,0.70); \draw[thick] (6.88,0.496) circle (0.2);
+\begin{scope}
+\clip (6.72,5.05) circle (0.72);
+\fill[brown!75] (6.00,4.33) rectangle (6.69,4.95);
+\fill[gray!45] (6.75,4.33) rectangle (7.44,4.93);
+\draw[densely dotted] (6.00,4.52) -- (7.44,4.52);
+\draw[densely dotted] (6.00,5.38) -- (7.44,5.38);
+\draw (6.87,4.92) -- (6.87,5.08);
+\fill (6.872,5.00) circle (0.045);
+\draw (7.00,4.65) -- (7.00,4.87);
+\fill (6.997,4.76) circle (0.045);
+\draw (7.12,4.97) -- (7.12,5.11);
+\fill (7.122,5.04) circle (0.045);
+\draw[-stealth] (7.247,4.75) -- (7.247,4.43);
+\end{scope}
+\draw[brown,thick] (6.72,5.05) circle (0.72);
+\node at (6.72,5.99) {\small$9$};
+\draw[thin] (8.08,4.33) -- (7.76,0.86); \draw[thick] (7.74,0.661) circle (0.2);
+\begin{scope}
+\clip (8.15,5.05) circle (0.72);
+\fill[blue!75] (7.43,4.33) rectangle (8.12,4.95);
+\fill[gray!45] (8.18,4.33) rectangle (8.87,4.78);
+\draw[densely dotted] (7.43,4.52) -- (8.87,4.52);
+\draw[densely dotted] (7.43,5.38) -- (8.87,5.38);
+\draw (8.30,4.70) -- (8.30,4.89);
+\fill (8.302,4.80) circle (0.045);
+\draw (8.43,4.78) -- (8.43,4.95);
+\draw[fill=white] (8.427,4.87) circle (0.045);
+\draw (8.55,4.58) -- (8.55,4.79);
+\draw[fill=white] (8.552,4.69) circle (0.045);
+\draw[-stealth] (8.677,4.75) -- (8.677,4.43);
+\end{scope}
+\draw[blue,thick] (8.15,5.05) circle (0.72);
+\node at (8.15,5.99) {\small$10$};
+\draw[thin] (9.55,4.33) -- (9.47,1.90); \draw[thick] (9.46,1.705) circle (0.2);
+\begin{scope}
+\clip (9.58,5.05) circle (0.72);
+\fill[magenta!75] (8.86,4.33) rectangle (9.55,4.95);
+\fill[gray!45] (9.61,4.33) rectangle (10.30,4.93);
+\draw[densely dotted] (8.86,4.52) -- (10.30,4.52);
+\draw[densely dotted] (8.86,5.38) -- (10.30,5.38);
+\draw (9.73,4.79) -- (9.73,5.01);
+\fill (9.732,4.90) circle (0.045);
+\draw (9.86,4.83) -- (9.86,5.06);
+\fill (9.857,4.95) circle (0.045);
+\draw (9.98,4.91) -- (9.98,5.19);
+\fill (9.982,5.05) circle (0.045);
+\draw (10.11,4.69) -- (10.11,4.94);
+\draw[fill=white] (10.107,4.81) circle (0.045);
+\end{scope}
+\draw[magenta,thick] (9.58,5.05) circle (0.72);
+\node at (9.58,5.99) {\small$12$};
+\draw[thin] (11.04,4.33) -- (11.17,1.69); \draw[thick] (11.18,1.488) circle (0.2);
+\begin{scope}
+\clip (11.01,5.05) circle (0.72);
+\fill[blue!75] (10.29,4.33) rectangle (10.98,4.95);
+\fill[gray!45] (11.04,4.33) rectangle (11.73,4.77);
+\draw[densely dotted] (10.29,4.52) -- (11.73,4.52);
+\draw[densely dotted] (10.29,5.38) -- (11.73,5.38);
+\draw (11.22,4.64) -- (11.22,5.02);
+\draw[fill=white] (11.225,4.83) circle (0.045);
+\draw (11.35,4.51) -- (11.35,4.91);
+\draw[fill=white] (11.350,4.71) circle (0.045);
+\draw[-stealth] (11.475,4.75) -- (11.475,4.43);
+\end{scope}
+\draw[blue,thick] (11.01,5.05) circle (0.72);
+\node at (11.01,5.99) {\small$14$};
+\draw[thin] (12.62,4.35) -- (12.85,3.45); \draw[thick] (12.90,3.255) circle (0.2);
+\begin{scope}
+\clip (12.44,5.05) circle (0.72);
+\fill[magenta!75] (11.72,4.33) rectangle (12.41,4.95);
+\fill[gray!45] (12.47,4.33) rectangle (13.16,4.69);
+\draw[densely dotted] (11.72,4.52) -- (13.16,4.52);
+\draw[densely dotted] (11.72,5.38) -- (13.16,5.38);
+\draw (12.53,4.51) -- (12.53,4.86);
+\draw[fill=white] (12.530,4.68) circle (0.045);
+\draw (12.65,4.41) -- (12.65,4.78);
+\draw[fill=white] (12.655,4.59) circle (0.045);
+\draw (12.78,4.62) -- (12.78,4.99);
+\draw[fill=white] (12.780,4.80) circle (0.045);
+\draw (12.90,4.55) -- (12.90,4.85);
+\draw[fill=white] (12.905,4.70) circle (0.045);
+\draw[-stealth] (13.030,4.75) -- (13.030,4.43);
+\end{scope}
+\draw[magenta,thick] (12.44,5.05) circle (0.72);
+\node at (12.44,5.99) {\small$16$};
+\draw[thin] (14.08,4.36) -- (14.56,2.84); \draw[thick] (14.62,2.645) circle (0.2);
+\begin{scope}
+\clip (13.87,5.05) circle (0.72);
+\fill[blue!75] (13.15,4.33) rectangle (13.84,4.95);
+\fill[gray!45] (13.90,4.33) rectangle (14.59,5.41);
+\draw[densely dotted] (13.15,4.52) -- (14.59,4.52);
+\draw[densely dotted] (13.15,5.38) -- (14.59,5.38);
+\draw (14.15,5.34) -- (14.15,5.82);
+\draw[fill=white] (14.147,5.58) circle (0.045);
+\draw (14.27,4.96) -- (14.27,5.53);
+\draw[fill=white] (14.272,5.25) circle (0.045);
+\end{scope}
+\draw[blue,thick] (13.87,5.05) circle (0.72);
+\node at (13.87,5.99) {\small$18$};
+\end{tikzpicture}
+\end{center}
+
+Here the colors are as in Section 7, magenta for the real Hadamard matrices, and blue for the conference matrices, and the grey bars are at $1.57$, $4.02$, $1.80$, $10.54$, $7.96$, $10.28$, $27.45$, $23.59$, $51.91$, $43.73$. As for the marks, the full dots are the chains started at a Haar random matrix, and the circles are the chains started at the matrix which produces the bound, or in its family, namely a real Hadamard matrix at $N=4,8,12$, the matrix $F_6$ at $N=6$, the Fourier matrices $F_{16},F_2\otimes F_8,F_4\otimes F_4,F_2^{\otimes4}$ at $N=16$, and the conference matrix at $N=10,14,18$. The arrows inside the lenses stand for the chains which are far below the bound, and which are not counted in the grey bars: 1 chain out of 4 at $N=9$, which is $3$ below, 3 of the 4 randomly started chains at $N=10$, which are $1.5$ and $3$ below, and all the randomly started chains at $N=14,16$, which have values close to $0$, and which end near matrices of defect $0$, whenever heat.py can identify the endpoint, which fails for 1 chain at $N=14$. The same happens with the randomly started chains at $N=11,13,15$, which are not shown, the identification failing for 2 chains at $N=13$. As before, the black marks at $N=2,3,5,11,17$ stand for the value $0$ of the bound. As for the chains started at the Fourier matrices, those started at $F_{11},F_{13}$ stay there, with value $0$, and those started at $F_{14},F_{15}$ are not stable, with the remark that the values obtained from $F_{15}$ at $k\leq10^5$, namely $11.1,10.4,10.4$, are all below the bound $a_{15}\geq64/5$.
+
+The picture must be read with 3 things in mind. First, the top of each colored bar is a lower bound for $d_N$, which is proved, so a chain which is below it is a chain exploring a region which is not dominant, as it happens at $N=9,10$, or which is not at equilibrium. Second, the circles are local measurements, around the given matrix, and say nothing about other matrices, which could be dominant, and which the chains do not find. Also, the grey bars average chains which were selected after observing their values, and the error bars treat the successive temperatures of a continued chain as independent, so the actual uncertainty is not known. Thus the agreement between the 2 bars is local, finite temperature evidence, and does not establish the sharpness of the bounds. Third, at $N=10,14,18$ the colored bar itself was found from the measurement: the bound known to us before was the half of the defect, namely $8,18,32$, the chains were pointing towards $32/3,24,128/3$, and this led us to Proposition 7.4. Thus, the only independent tests of the equality $a_N=d_N$ are the full dots, at $N=4,6,8,9,12$, where the chains find by themselves the dominant region, and what the picture says is that no chain is significantly above its colored bar, with the exception of 1 chain at $N=18$. In detail, the findings are as follows:
+
+(1) At $N=2,3,5$ the values are $0$, as they should, by Theorem 7.8. The same holds for the chains started at $F_7,F_{11},F_{13}$ and at the Tao matrix, which are isolated, and never left.
+
+(2) At $N=4$ we obtain $1.57$, to be compared with the exact value $d_4=3/2$ from Theorem 7.7, and the chains end near the real matrix, with the phases at distance $0.1$ from $\pm1$. This is the only case where $d_N$ is known and nonzero, and the difference, which is above the statistical error, gives an idea of the systematic error, coming from the corrections in powers of $k^{-1/4}$.
+
+(3) At $N=6$ we obtain $4.0$, from the random starts and from $F_6$, as expected.
+
+(4) At $N=7$ the 4 chains give $1.61$, $1.58$, $1.98$, $2.02$, and end near matrices of defect $2$ and $3$, as the Petrescu matrices. The last 2 values agree with the bound $a_7\geq2$, the first 2 are below it, and the grey bar, which averages all 4 chains, has no reason to estimate $d_7$.
+
+(5) At $N=8$ we obtain $10.5$, from the random starts and from $F_8,F_2\otimes F_4,F_2\otimes F_2\otimes F_2$ as well, and all the chains end near a real Hadamard matrix. At $N=9$ we obtain $8.0$, with most of the chains ending near matrices having cubic roots of unity as entries, as $F_3\otimes F_3$.
+
+(6) At $N=12$ the randomly started chains all end near a real Hadamard matrix, with the phases at distance $0.2$ from $\pm1$, and we obtain $27.5$. The chains started at $F_{12}$ and $F_2\otimes F_2\otimes F_3$ stay in their own region, with a local value of about $16$, to be compared with the defect $17$ of $F_{12}$, with the bound $17(1-1/4)=51/4$ coming from the value $m(F_{12})=4$ found by orders.py, and with the 2 families of dimension $13$ passing through $F_{12}$, predicted perturbatively in \cite{bsb}. At $N=16$ the chains started at the 4 Fourier matrices all give values between $51$ and $52.5$, and all end near real Hadamard matrices, even the one started at $F_{16}$, of defect $17$.
+
+(7) At $N=10$ the randomly started chains give values between $7$ and $10.5$, and those started at the conference matrix give $10.3$, the bound being $a_{10}\geq32/3$. At $N=14$ the chains started at the conference matrix give $23.6$, the bound being $a_{14}\geq24$, and at $N=18$ they give $43.7$, the bound being $a_{18}\geq128/3$. In fact, it is this measurement which led us to Proposition 7.4, the values found being far above the half of the defect, which is $8,18,32$ at $N=10,14,18$.
+
+Thus, the measurement is consistent with the equality $a_N=d_N$ at $N=6,8,9,12$, where it is not known, and with the bounds for $a_N$ being locally sharp at $N=7,10,14,16,18$. In particular the Gibbs measure, when cooled from the Haar measure, finds by itself the real Hadamard matrices at $N=4,8,12$, although these matrices form a set of measure $0$ inside the complex Hadamard manifold, their very big defect making them dominant. This suggests that we have $d_N=(N-1)(N-2)/4$, that is, $I_N(k)\simeq C\,N^{-N^2k}\,k^{-(N-1)(3N-2)/8}$, up to a possible power of $\log k$, whenever a real Hadamard matrix of order $N$ exists, and also that we have $d_N=(N-2)^2/6$ whenever a symmetric conference matrix of order $N\geq10$ exists. A proof of the first assertion would require a study of the quartic form $g_4$ from Proposition 7.6, in the spirit of the proof of Theorem 7.7, and a control of the other complex Hadamard matrices of order $N$, and we do not know how to do this, even at $N=8$. Summarizing, we have:
+
+\begin{theorem}
+The heat capacity at zero temperature $\lambda_N=\lim_{k\to\infty}kE_k[f]$ of the Gibbs measure on $U_N$ satisfies
+$$\frac{(N-1)^2-D_N}{2}\leq\lambda_N\leq\frac{(N-1)^2-a_N}{2},$$
+with the full equipartition value $\lambda_N=(N-1)^2/2$ being attained at $N=2,3,5$, with $\lambda_4=15/4$, with $\lambda_N\leq(N-1)(3N-2)/8$ when a real Hadamard matrix of order $N$ exists, and with $\lambda_N\leq(5N^2-8N+2)/12$ when a symmetric conference matrix of order $N$ exists.
+\end{theorem}
+
+\begin{proof}
+This follows from Proposition 8.3, and from Theorems 7.2, 7.5 and 7.7.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{aar}G.E. Andrews, R. Askey and R. Roy, Special functions, Cambridge Univ. Press (1999).
+
+\bibitem{agv}V.I. Arnold, S.M. Gusein-Zade and A.N. Varchenko, Singularities of differentiable maps, II, Birkh\"auser (1988).
+
+\bibitem{au1}S. Aubert and C.S. Lam, Invariant integration over the unitary group, {\em J. Math. Phys.} {\bf 44} (2003), 6112--6131.
+
+\bibitem{au2}S. Aubert and C.S. Lam, Invariant and group theoretical integrations over the $U(n)$ group, {\em J. Math. Phys.} {\bf 45} (2004), 3019--3039.
+
+\bibitem{bai}W.N. Bailey, Generalized hypergeometric series, Cambridge Univ. Press (1935).
+
+\bibitem{dmw}Banica and Codex, On deformations of McNulty-Weigert and other matrices, zenodo:24618197 (2026).
+
+\bibitem{bdf}T. Banica, The defect of generalized Fourier matrices, {\em Linear Algebra Appl.} {\bf 438} (2013), 3667--3688.
+
+\bibitem{bcs}T. Banica, B. Collins and J.M. Schlenker, On orthogonal matrices maximizing the 1-norm, {\em Indiana Univ. Math. J.} {\bf 59} (2010), 839--856.
+
+\bibitem{bsb}N. Barros e S\'a and I. Bengtsson, Families of complex Hadamard matrices, {\em Linear Algebra Appl.} {\bf 438} (2013), 2929--2957.
+
+\bibitem{bek}I. Bengtsson, A. Ericsson, M. Ku\'s, W. Tadej and K. Zyczkowski, Birkhoff's polytope and unistochastic matrices, $N=3$ and $N=4$, {\em Comm. Math. Phys.} {\bf 259} (2005), 307--324.
+
+\bibitem{bzh}A. Bondal and I. Zhdanovskiy, Orthogonal pairs and mutually unbiased bases, {\em J. Math. Sci.} {\bf 216} (2016), 23--40.
+
+\bibitem{bsw}J.M. Borwein, A. Straub, J. Wan and W. Zudilin, Densities of short uniform random walks, {\em Canad. J. Math.} {\bf 64} (2012), 961--990.
+
+\bibitem{cwt}M. C\'ardenes Wuttig and J. Tindall, A complete classification of complex Hadamard matrices of order six, {\tt arxiv:2608.18053} (2026).
+
+\bibitem{cco}T. Cioppa and B. Collins, Matrix units in the symmetric group algebra, and unitary integration, {\tt arxiv:1307.4766} (2013).
+
+\bibitem{cpl}Codex, Claude and Banica, Partial Hadamards and the Lin-Hyra near-quadratic regime, zenodo:24853175 (2026).
+
+\bibitem{col}B. Collins, Moments and cumulants of polynomial random variables on unitary groups, the Itzykson-Zuber integral, and free probability, {\em Int. Math. Res. Not.} {\bf 17} (2003), 953--982.
+
+\bibitem{cmv}B. Collins and S. Matsumoto, Weingarten calculus with virtual isometries, {\em SIGMA} {\bf 22} (2026), 1--23.
+
+\bibitem{cmn}B. Collins, S. Matsumoto and J. Novak, The Weingarten calculus, {\em Notices Amer. Math. Soc.} {\bf 69} (2022), 734--745.
+
+\bibitem{csn}B. Collins and P. \'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, {\em Comm. Math. Phys.} {\bf 264} (2006), 773--795.
+
+\bibitem{cki}K. Coulembier and M. Kieburg, Pizzetti formulae for Stiefel manifolds and applications, {\em Lett. Math. Phys.} {\bf 105} (2015), 1333--1376.
+
+\bibitem{dll}W. de Launey and D.A. Levin, A Fourier-analytic approach to counting partial Hadamard matrices, {\em Cryptogr. Commun.} {\bf 2} (2010), 307--334.
+
+\bibitem{dsh}P. Diaconis and M. Shahshahani, On the eigenvalues of random matrices, {\em J. Appl. Probab.} {\bf 31} (1994), 49--62.
+
+\bibitem{glo}T. Gorin and G.V. L\'opez, Monomial integrals on the classical groups, {\em J. Math. Phys.} {\bf 49} (2008), 013503.
+
+\bibitem{haa}U. Haagerup, Orthogonal maximal abelian $*$-subalgebras of the $n\times n$ matrices and cyclic $n$-roots, in ``Operator algebras and quantum field theory'', International Press (1997), 296--323.
+
+\bibitem{hpa}R.B. Holmes and V.I. Paulsen, Optimal frames for erasures, {\em Linear Algebra Appl.} {\bf 377} (2004), 31--51.
+
+\bibitem{hni}S. Hopkins and R. Nicoara, Obstructions to Hadamard deformations of Fourier matrices, {\tt arxiv:2611.21871} (2026).
+
+\bibitem{hua}L.K. Hua, Harmonic analysis of functions of several complex variables in the classical domains, AMS (1963).
+
+\bibitem{kar}B.R. Karlsson, Three-parameter complex Hadamard matrices of order 6, {\em Linear Algebra Appl.} {\bf 434} (2011), 247--258.
+
+\bibitem{lin}S. Lin, Algebraic methods for evaluating integrals in Bayesian statistics, Ph.D. Thesis, Berkeley (2011).
+
+\bibitem{mui}R.J. Muirhead, Aspects of multivariate statistical theory, Wiley (1982).
+
+\bibitem{ne1}Y.A. Neretin, Hua type integrals over unitary groups and over projective limits of unitary groups, {\em Duke Math. J.} {\bf 114} (2002), 239--266.
+
+\bibitem{ne2}Y.A. Neretin, Matrix beta-integrals: an overview, in ``Geometric methods in physics'', Springer (2015), 257--272.
+
+\bibitem{nic}R. Nicoara, A finiteness result for commuting squares of matrix algebras, {\em J. Operator Theory} {\bf 55} (2006), 295--310.
+
+\bibitem{nwh}R. Nicoara and J. White, Analytic deformations of group commuting squares and complex Hadamard matrices, {\em J. Funct. Anal.} {\bf 272} (2017), 3486--3505.
+
+\bibitem{nw2}R. Nicoara and J. White, Second order deformations of group commuting squares and Hadamard matrices, {\em Proc. Amer. Math. Soc.} {\bf 148} (2020), 3967--3974.
+
+\bibitem{pal}R.E.A.C. Paley, On orthogonal matrices, {\em J. Math. Phys.} {\bf 12} (1933), 311--320.
+
+\bibitem{pea}K. Pearson, The problem of the random walk, {\em Nature} {\bf 72} (1905), 294.
+
+\bibitem{pet}M. Petrescu, Existence of continuous families of complex Hadamard matrices of certain prime dimensions and related results, Ph.D. Thesis, UCLA (1997).
+
+\bibitem{she}T. Strohmer and R.W. Heath, Grassmannian frames with applications to coding and communication, {\em Appl. Comput. Harmon. Anal.} {\bf 14} (2003), 257--275.
+
+\bibitem{szp}F. Sz\"oll\H{o}si, Parametrizing complex Hadamard matrices, {\em European J. Combin.} {\bf 29} (2008), 1219--1234.
+
+\bibitem{szo}F. Sz\"oll\H{o}si, Complex Hadamard matrices of order 6: a four-parameter family, {\em J. Lond. Math. Soc.} {\bf 85} (2012), 616--632.
+
+\bibitem{szt}F. Sz\"oll\H{o}si, Construction, classification and parametrization of complex Hadamard matrices, Ph.D. Thesis, Central European University (2011).
+
+\bibitem{sze}G. Szeg\"o, Orthogonal polynomials, AMS (1939).
+
+\bibitem{tzy}W. Tadej and K. Zyczkowski, A concise guide to complex Hadamard matrices, {\em Open Syst. Inf. Dyn.} {\bf 13} (2006), 133--177.
+
+\bibitem{tz2}W. Tadej and K. Zyczkowski, Defect of a unitary matrix, {\em Linear Algebra Appl.} {\bf 429} (2008), 447--481.
+
+\bibitem{tao}T. Tao, Fuglede's conjecture is false in 5 and higher dimensions, {\em Math. Res. Lett.} {\bf 11} (2004), 251--258.
+
+\bibitem{gco}Teo and Claude, Gaussian conditioning for orthogonal group integrals, zenodo:24900325 (2026).
+
+\bibitem{sew}Teo B and Claude F, The super-easy Weingarten formula, zenodo:24803170 (2026).
+
+\bibitem{tur}R.J. Turyn, Complex Hadamard matrices, in ``Combinatorial structures and their applications'', Gordon and Breach (1970), 435--437.
+
+\bibitem{vas}V.A. Vassiliev, Asymptotic exponential integrals, Newton's diagram, and the classification of minimal points, {\em Funct. Anal. Appl.} {\bf 11} (1977), 163--172.
+
+\bibitem{wtn}S. Watanabe, Algebraic geometry and statistical learning theory, Cambridge Univ. Press (2009).
+
+\bibitem{wat}G.N. Watson, A treatise on the theory of Bessel functions, Cambridge Univ. Press (1922).
+
+\bibitem{wei}D. Weingarten, Asymptotic behavior of group integrals in the limit of infinite rank, {\em J. Math. Phys.} {\bf 19} (1978), 999--1001.
+
+\bibitem{won}R. Wong, Asymptotic approximations of integrals, Academic Press (1989).
+
+\end{thebibliography}
+
+\end{document}

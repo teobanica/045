@@ -1,0 +1,9 @@
+a = w^0: rank 33, defect 3, rank with the 6 second order right hand sides 33
+a = w^1: rank 33, defect 3, rank with the 6 second order right hand sides 33
+a = w^2: rank 33, defect 3, rank with the 6 second order right hand sides 33
+a = w^3: rank 33, defect 3, rank with the 6 second order right hand sides 33
+a = w^4: rank 33, defect 3, rank with the 6 second order right hand sides 33
+a = w^5: rank 33, defect 3, rank with the 6 second order right hand sides 33
+rank at t = 2,...,81: maximum 34, minimum 34; the 35 x 35 minors have degree at most 70, so the rank is at most 34 for any t
+degrees of the 2 minors: 66, 66; squarefree part of their gcd equals t(t^2-1)(t^2-1/9)(t^2+1/3): True
+so the defect is 2 unless t = 0, 1, -1, 1/3, -1/3 or infinity, that is, unless a^6 = 1, where it is 3

@@ -1,0 +1,39 @@
+N=4: the 3 curves through K are Hadamard; g_4(x b1 + y b2 + z b3) = (x^2y^2+y^2z^2+z^2x^2)/2 on the 343 points of {-3..3}^3: True
+     Gram matrix of b1, b2, b3 modulo the trivial solutions, in the metric of U_4: [[0.25, -0.0, -0.0], [-0.0, 0.25, 0.0], [-0.0, 0.0, 0.25]]
+N=4: max difference between the closed formula and the numerical germ, on 12 random unit directions: 3.1e-06
+F2xF2    N= 4 defect   3: zeros of g_4 found from 200 random starts, by corank of the Jacobian: {1: 200}
+F2^3     N= 8 defect  21: zeros of g_4 found from 300 random starts, by corank of the Jacobian: {3: 27, 5: 116, 6: 11, 7: 52, 8: 4, 9: 38, 10: 3, 11: 21, 13: 2, 14: 1, 15: 25}
+F2xF2    N= 4 defect   3: Metropolis for exp(-g_4), |z| has mean 5.35 in the first half, 3.14 in the second half, maximum 81.66
+F2^3     N= 8 defect  21: Metropolis for exp(-g_4), |z| has mean 5.07 in the first half, 5.14 in the second half, maximum 14.25
+Paley    N=12 defect  55: Metropolis for exp(-g_4), |z| has mean 7.91 in the first half, 7.86 in the second half, maximum 12.88
+F2^4     N=16 defect 105: Metropolis for exp(-g_4), |z| has mean 10.76 in the first half, 10.77 in the second half, maximum 14.29
+N= 6: Gram error of C o exp(ita) + i, ratio between t = 0.02 and t = 0.01: 4.00; with the correction t^2 s: 7.95
+N=10: Gram error of C o exp(ita) + i, ratio between t = 0.02 and t = 0.01: 4.00; with the correction t^2 s: 8.06
+N=14: Gram error of C o exp(ita) + i, ratio between t = 0.02 and t = 0.01: 4.00; with the correction t^2 s: 8.00
+N=18: Gram error of C o exp(ita) + i, ratio between t = 0.02 and t = 0.01: 4.00; with the correction t^2 s: 8.08
+F_4        N= 4 defect   1: second order, worst relative residual 0.0e+00, all the first order deformations extend
+F_6        N= 6 defect   4: second order, worst relative residual 1.2e-13, all the first order deformations extend
+F_8        N= 8 defect   5: second order, worst relative residual 0.0e+00, all the first order deformations extend
+F_9        N= 9 defect   4: second order, worst relative residual 0.0e+00, all the first order deformations extend
+F_10       N=10 defect   8: second order, worst relative residual 8.6e-15, all the first order deformations extend
+F_12       N=12 defect  17: second order, worst relative residual 1.2e-14, all the first order deformations extend
+F_14       N=14 defect  12: second order, worst relative residual 3.9e-14, all the first order deformations extend
+F_15       N=15 defect  16: second order, worst relative residual 2.1e-14, all the first order deformations extend
+F_16       N=16 defect  17: second order, worst relative residual 0.0e+00, all the first order deformations extend
+F2xF2      N= 4 defect   3: second order, worst relative residual 1.0e+00, obstructed
+F2xF4      N= 8 defect  13: second order, worst relative residual 9.8e-01, obstructed
+F2^3       N= 8 defect  21: second order, worst relative residual 1.0e+00, obstructed
+F3xF3      N= 9 defect  16: second order, worst relative residual 9.3e-01, obstructed
+F2xF2xF3   N=12 defect  27: second order, worst relative residual 9.5e-01, obstructed
+Paley      N=12 defect  55: second order, worst relative residual 1.0e+00, obstructed
+C6+i       N= 6 defect   4: second order, worst relative residual 4.3e-15, all the first order deformations extend
+C10+i      N=10 defect  16: second order, worst relative residual 4.1e-14, all the first order deformations extend
+C14+i      N=14 defect  36: second order, worst relative residual 2.7e-14, all the first order deformations extend
+P7(w^0)    N= 7 defect   3: second order, worst relative residual 6.1e-14, all the first order deformations extend
+P7(w^1)    N= 7 defect   3: second order, worst relative residual 2.8e-14, all the first order deformations extend
+P7(w^2)    N= 7 defect   3: second order, worst relative residual 2.3e-14, all the first order deformations extend
+P7(w^3)    N= 7 defect   3: second order, worst relative residual 5.8e-14, all the first order deformations extend
+P7(w^4)    N= 7 defect   3: second order, worst relative residual 1.6e-14, all the first order deformations extend
+P7(w^5)    N= 7 defect   3: second order, worst relative residual 2.2e-14, all the first order deformations extend
+P7(e^0.3i) N= 7 defect   2: second order, worst relative residual 4.6e-01, obstructed
+P7(e^1.7i) N= 7 defect   2: second order, worst relative residual 5.4e-01, obstructed

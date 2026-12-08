@@ -1,0 +1,13 @@
+orbit dimension 7, slice dimension 9, Hessian eigenvalues on the slice: [-0.  0.  0. 16. 16. 16. 16. 16. 16.]
+kernel dimension 3
+quartic fit residual 1.3e-06, range of g_4 on the sphere sample [0.0188, 2.5714]
+zero lines of g_4: 3
+    [-0.3667 -0.51    0.7781]  g_4 = 1.1e-06
+    [-0.2614  0.8591  0.4399]  g_4 = 9.7e-07
+    [0.8929 0.0421 0.4484]  g_4 = 6.2e-07
+Gram matrix of the zero lines:
+ [[ 1. -0. -0.]
+ [-0.  1. -0.]
+ [-0. -0.  1.]]
+max |g_4(x) - 8(x1^2 x2^2 + x2^2 x3^2 + x3^2 x1^2)| on 200 random points, relative: 3.6e-06
+so int exp(-k g_4) dz = k^{-3/4} int exp(-g_4) dz, and lambda_4 = 6/2 + 3/4 = 15/4

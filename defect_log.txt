@@ -1,0 +1,34 @@
+Fourier matrices F_N: defect, formula sum gcd(k,N) - 2N + 1
+  N= 2    0    0
+  N= 3    0    0
+  N= 4    1    1
+  N= 5    0    0
+  N= 6    4    4
+  N= 7    0    0
+  N= 8    5    5
+  N= 9    4    4
+  N=10    8    8
+  N=11    0    0
+  N=12   17   17
+  N=13    0    0
+  N=14   12   12
+  N=15   16   16
+  N=16   17   17
+F2xF2     N= 4 defect   3, group formula   3
+F2xF2xF2  N= 8 defect  21, group formula  21
+F2^4      N=16 defect 105, group formula 105
+F3xF3     N= 9 defect  16, group formula  16
+F2xF4     N= 8 defect  13, group formula  13
+F2xF2xF3  N=12 defect  27, group formula  27
+real Hadamard N=12 (Paley): defect 55, formula (N-1)(N-2)/2 = 55
+real Hadamard N=8, 16 (Sylvester): defects 21, 105, formula 21, 105
+F_4^q: defects at q = e^{it}, t = 0.3, 1.1, 2.0: [1, 1, 1]  at the real points q = 1, -1: [3, 3]
+N=6: Fourier family at random (a,b): [4, 4, 4, 4, 4]  transposed: [4, 4, 4]
+N=6: Dita matrix D_6: 4   Tao matrix: 0
+N=7: 1-parameter family at a = e^{it}, t = 0.3, 1.1, 2.0, 2.5: [2, 2, 2, 2]  at the 6 phases a^6 = 1: [3, 3, 3, 3, 3, 3]   (exact computation: seven.py)
+conference matrix C of order N= 6: defect of C+i is   4, formula (N-2)^2/4 =   4
+conference matrix C of order N=10: defect of C+i is  16, formula (N-2)^2/4 =  16
+conference matrix C of order N=14: defect of C+i is  36, formula (N-2)^2/4 =  36
+conference matrix C of order N=18: defect of C+i is  64, formula (N-2)^2/4 =  64
+conference matrix C of order N=30: defect of C+i is 196, formula (N-2)^2/4 = 196
+N=15: Dita deformations of F_3 x F_5 at random parameters: [16, 16, 16, 16, 16]   F_15: 16

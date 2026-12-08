@@ -1,0 +1,24 @@
+N= 7 random start 1  k=1e+04: 1.83 +- 0.12  k=1e+05: 1.40 +- 0.18
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.078 1.045 0.581, nearest Hadamard matrix at 0.040, of defect 2
+N= 7 random start 2  k=1e+04: 1.62 +- 0.12  k=1e+05: 1.53 +- 0.19
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.228 1.046 0.700, nearest Hadamard matrix at 0.186, of defect 3
+N= 7 random start 3  k=1e+04: 2.01 +- 0.09  k=1e+05: 1.95 +- 0.16
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.533 1.047 0.575, nearest Hadamard matrix at 0.035, of defect 2
+N= 7 random start 4  k=1e+04: 1.92 +- 0.13  k=1e+05: 2.12 +- 0.13
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.450 1.027 0.765, nearest Hadamard matrix at 0.246, of defect 2
+N= 9 random start 1  k=1e+04: 5.28 +- 0.20  k=1e+05: 4.94 +- 0.32
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.181 1.046 0.687, nearest Hadamard matrix at 0.234, of defect 2
+N= 9 random start 2  k=1e+04: 8.02 +- 0.18  k=1e+05: 8.20 +- 0.31
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.185 0.156 0.674, nearest Hadamard matrix at 0.156, of defect 16
+N= 9 random start 3  k=1e+04: 7.92 +- 0.22  k=1e+05: 7.22 +- 0.45
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.147 0.108 0.620, nearest Hadamard matrix at 0.108, of defect 12
+N= 9 random start 4  k=1e+04: 7.82 +- 0.20  k=1e+05: 8.60 +- 0.25
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.185 0.174 0.681, nearest Hadamard matrix at 0.174, of defect 12
+N=10 random start 1  k=1e+04: 7.11 +- 0.25  k=1e+05: 7.89 +- 0.26
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.570 1.044 0.377, nearest Hadamard matrix at 0.274, of defect 8
+N=10 random start 2  k=1e+04: 10.58 +- 0.23  k=1e+05: 10.05 +- 0.38
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.520 1.043 0.550, nearest Hadamard matrix at 0.311, of defect 4
+N=10 random start 3  k=1e+04: 9.11 +- 0.21  k=1e+05: 9.17 +- 0.27
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.560 1.022 0.776, nearest Hadamard matrix at 0.282, of defect 5
+N=10 random start 4  k=1e+04: 8.63 +- 0.28  k=1e+05: 9.52 +- 0.34
+      end state: distance to 2nd, 3rd, 4th roots of unity 1.560 1.042 0.766, nearest Hadamard matrix at 0.488, of defect 4
